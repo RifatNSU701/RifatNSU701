@@ -1,14 +1,14 @@
 {
   "username": "RifatNSU701",
-  "generated_at": "2026-12-02T14:46:00.232172+00:00",
+  "generated_at": "2026-12-03T19:12:50.511194+00:00",
   "profile": {
-    "public_repos": 9,
+    "public_repos": 8,
     "followers": 22,
     "following": 8
   },
   "totals": {
-    "repositories": 9,
-    "stars": 26,
+    "repositories": 8,
+    "stars": 25,
     "forks": 1,
     "open_issues": 2,
     "pull_requests": 8,
@@ -16,101 +16,92 @@
   },
   "languages": [
     {
-      "name": "Dart",
-      "bytes": 997850,
-      "percent": 39.21
-    },
-    {
       "name": "Java",
       "bytes": 508610,
-      "percent": 19.99
+      "percent": 35.07
     },
     {
       "name": "TypeScript",
       "bytes": 397902,
-      "percent": 15.64
-    },
-    {
-      "name": "HTML",
-      "bytes": 192495,
-      "percent": 7.56
+      "percent": 27.43
     },
     {
       "name": "Python",
       "bytes": 174429,
-      "percent": 6.85
+      "percent": 12.03
     },
     {
       "name": "C",
       "bytes": 127100,
-      "percent": 4.99
+      "percent": 8.76
     },
     {
       "name": "Rust",
       "bytes": 73389,
-      "percent": 2.88
+      "percent": 5.06
+    },
+    {
+      "name": "HTML",
+      "bytes": 56127,
+      "percent": 3.87
+    },
+    {
+      "name": "Dart",
+      "bytes": 40973,
+      "percent": 2.82
     },
     {
       "name": "CMake",
       "bytes": 37433,
-      "percent": 1.47
+      "percent": 2.58
     },
     {
       "name": "C++",
       "bytes": 25194,
-      "percent": 0.99
-    },
-    {
-      "name": "Swift",
-      "bytes": 2936,
-      "percent": 0.12
+      "percent": 1.74
     },
     {
       "name": "Tcl",
       "bytes": 2881,
-      "percent": 0.11
+      "percent": 0.2
+    },
+    {
+      "name": "Swift",
+      "bytes": 2036,
+      "percent": 0.14
     },
     {
       "name": "Dockerfile",
       "bytes": 1709,
-      "percent": 0.07
+      "percent": 0.12
     },
     {
       "name": "JavaScript",
       "bytes": 1343,
-      "percent": 0.05
+      "percent": 0.09
     },
     {
       "name": "CSS",
       "bytes": 664,
-      "percent": 0.03
+      "percent": 0.05
     },
     {
       "name": "Makefile",
       "bytes": 448,
-      "percent": 0.02
+      "percent": 0.03
     },
     {
       "name": "Kotlin",
-      "bytes": 261,
+      "bytes": 131,
       "percent": 0.01
     },
     {
       "name": "Objective-C",
-      "bytes": 76,
+      "bytes": 38,
       "percent": 0.0
     }
   ],
   "repositories": [
-    {
-      "name": "Money-Management",
-      "description": null,
-      "stars": 1,
-      "forks": 0,
-      "language": "Dart",
-      "url": "https://github.com/RifatNSU701/Money-Management",
-      "updated_at": "2026-11-15T00:40:57Z"
-    },
     {
       "name": "RifatNSU701",
       "description": null,
@@ -192,28 +183,8 @@
     },
     {
       "type": "PushEvent",
-      "repo": "RifatNSU701/Money-Management",
-      "created_at": "2026-11-26T10:12:46Z"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "RifatNSU701/Money-Management",
-      "created_at": "2026-11-26T08:26:38Z"
-    },
-    {
-      "type": "PushEvent",
       "repo": "RifatNSU701/RifatNSU701",
       "created_at": "2026-11-26T10:19:30Z"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "RifatNSU701/Money-Management",
-      "created_at": "2026-11-26T10:09:24Z"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "RifatNSU701/Money-Management",
-      "created_at": "2026-11-26T09:56:14Z"
     },
     {
       "type": "PushEvent",
@@ -222,18 +193,38 @@
     },
     {
       "type": "PushEvent",
-      "repo": "RifatNSU701/Money-Management",
-      "created_at": "2026-11-24T09:31:58Z"
+      "repo": "RifatNSU701/AI_Driven_SDN",
+      "created_at": "2026-11-20T16:24:36Z"
     },
     {
       "type": "PushEvent",
-      "repo": "RifatNSU701/Money-Management",
-      "created_at": "2026-11-24T09:17:34Z"
+      "repo": "RifatNSU701/AI_Driven_SDN",
+      "created_at": "2026-11-20T16:15:11Z"
     },
     {
       "type": "PushEvent",
-      "repo": "RifatNSU701/Money-Management",
-      "created_at": "2026-11-24T06:08:54Z"
+      "repo": "RifatNSU701/AI_Driven_SDN",
+      "created_at": "2026-11-20T16:09:29Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "RifatNSU701/AI_Driven_SDN",
+      "created_at": "2026-11-20T15:33:09Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "RifatNSU701/AI_Driven_SDN",
+      "created_at": "2026-11-20T07:27:16Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "RifatNSU701/AI_Driven_SDN",
+      "created_at": "2026-11-10T18:07:04Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "RifatNSU701/AI_Driven_SDN",
+      "created_at": "2026-11-10T17:08:11Z"
     }
   ],
   "contributions": null,
