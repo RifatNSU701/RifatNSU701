@@ -1,13 +1,13 @@
 {
   "username": "RifatNSU701",
-  "generated_at": "2026-12-10T21:47:43.651942+00:00",
+  "generated_at": "2026-12-11T13:12:39.645739+00:00",
   "profile": {
-    "public_repos": 8,
+    "public_repos": 9,
     "followers": 22,
     "following": 8
   },
   "totals": {
-    "repositories": 8,
+    "repositories": 9,
     "stars": 25,
     "forks": 1,
     "open_issues": 2,
@@ -16,79 +16,79 @@
   },
   "languages": [
     {
-      "name": "Java",
-      "bytes": 508610,
-      "percent": 35.06
+      "name": "TypeScript",
+      "bytes": 1165028,
+      "percent": 52.24
     },
     {
-      "name": "TypeScript",
-      "bytes": 397902,
-      "percent": 27.43
+      "name": "Java",
+      "bytes": 508610,
+      "percent": 22.8
     },
     {
       "name": "Python",
       "bytes": 174652,
-      "percent": 12.04
+      "percent": 7.83
     },
     {
       "name": "C",
       "bytes": 127100,
-      "percent": 8.76
+      "percent": 5.7
     },
     {
       "name": "Rust",
       "bytes": 73389,
-      "percent": 5.06
+      "percent": 3.29
     },
     {
       "name": "HTML",
       "bytes": 56127,
-      "percent": 3.87
+      "percent": 2.52
     },
     {
       "name": "Dart",
       "bytes": 40973,
-      "percent": 2.82
+      "percent": 1.84
     },
     {
       "name": "CMake",
       "bytes": 37433,
-      "percent": 2.58
+      "percent": 1.68
     },
     {
       "name": "C++",
       "bytes": 25194,
-      "percent": 1.74
+      "percent": 1.13
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 11952,
+      "percent": 0.54
     },
     {
       "name": "Tcl",
       "bytes": 2881,
-      "percent": 0.2
+      "percent": 0.13
+    },
+    {
+      "name": "CSS",
+      "bytes": 2624,
+      "percent": 0.12
     },
     {
       "name": "Swift",
       "bytes": 2036,
-      "percent": 0.14
+      "percent": 0.09
     },
     {
       "name": "Dockerfile",
       "bytes": 1709,
-      "percent": 0.12
-    },
-    {
-      "name": "JavaScript",
-      "bytes": 1343,
-      "percent": 0.09
-    },
-    {
-      "name": "CSS",
-      "bytes": 664,
-      "percent": 0.05
+      "percent": 0.08
     },
     {
       "name": "Makefile",
       "bytes": 448,
-      "percent": 0.03
+      "percent": 0.02
     },
     {
       "name": "Kotlin",
@@ -102,6 +102,15 @@
     }
   ],
   "repositories": [
+    {
+      "name": "mehergadget",
+      "description": null,
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "url": "https://github.com/RifatNSU701/mehergadget",
+      "updated_at": "2026-12-11T04:24:44Z"
+    },
     {
       "name": "RifatNSU701",
       "description": null,
@@ -178,6 +187,16 @@
   "recent_activity": [
     {
       "type": "PushEvent",
+      "repo": "RifatNSU701/mehergadget",
+      "created_at": "2026-12-11T06:48:04Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "RifatNSU701/mehergadget",
+      "created_at": "2026-12-11T06:07:20Z"
+    },
+    {
+      "type": "PushEvent",
       "repo": "RifatNSU701/AI_Driven_SDN",
       "created_at": "2026-12-05T15:52:57Z"
     },
@@ -215,16 +234,6 @@
       "type": "PushEvent",
       "repo": "RifatNSU701/AI_Driven_SDN",
       "created_at": "2026-11-20T15:33:09Z"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "RifatNSU701/AI_Driven_SDN",
-      "created_at": "2026-11-20T07:27:16Z"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "RifatNSU701/AI_Driven_SDN",
-      "created_at": "2026-11-10T18:07:04Z"
     }
   ],
   "contributions": null,
