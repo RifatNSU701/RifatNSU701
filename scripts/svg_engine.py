@@ -1,6 +1,4 @@
 import html
-import math
-import textwrap
 
 SANS_FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO_FONT = "'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"
@@ -19,12 +17,9 @@ THEMES = {
         "cobalt": "#1D4ED8",
         "crimson": "#DC2626",
         "verified": "#047857",
-        "amber": "#D97706",
         "teal_soft": "#CCFBF1",
         "cobalt_soft": "#DBEAFE",
         "crimson_soft": "#FEE2E2",
-        "verified_soft": "#D1FAE5",
-        "amber_soft": "#FEF3C7",
     },
     "dark": {
         "bg": "#0D1117",
@@ -39,12 +34,9 @@ THEMES = {
         "cobalt": "#58A6FF",
         "crimson": "#F85149",
         "verified": "#3FB950",
-        "amber": "#F59E0B",
         "teal_soft": "#134E4A",
         "cobalt_soft": "#1E3A8A",
         "crimson_soft": "#450A0A",
-        "verified_soft": "#064E3B",
-        "amber_soft": "#451A03",
     },
 }
 
@@ -61,20 +53,6 @@ def ellipsis(text, max_chars):
 def esc(text, max_chars=None):
     val = ellipsis(text, max_chars) if max_chars else str(text or "")
     return html.escape(val, quote=True)
-
-
-def wrap_lines(text, max_chars, max_lines=2):
-    cleaned = " ".join(str(text or "").split())
-    if not cleaned:
-        return [""]
-    lines = textwrap.wrap(cleaned, width=max_chars, break_long_words=True, break_on_hyphens=False)
-    if not lines:
-        return [""]
-    if len(lines) > max_lines:
-        kept = lines[:max_lines]
-        kept[-1] = ellipsis(kept[-1] + " " + " ".join(lines[max_lines:]), max_chars)
-        return kept
-    return lines
 
 
 def _fmt_num(val):
@@ -247,197 +225,6 @@ def render_hero_sdn(theme_name, profile, telemetry):
 </svg>'''
 
 
-def render_cta_portfolio(theme_name, profile):
-    t = THEMES[theme_name]
-    portfolio_url = (profile.get("links") or {}).get("portfolio") or "https://www.rifatkhan.tech/"
-    domain_label = portfolio_url.replace("https://", "").replace("http://", "").rstrip("/").upper()
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="1200" height="100" role="img" aria-label="Launch Interactive Portfolio Command Button">
-  <defs>
-    <pattern id="cta-dots-{theme_name}" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="0.85" fill="{t["grid"]}"/>
-    </pattern>
-    <linearGradient id="cta-sheen-{theme_name}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t["teal"]}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t["teal"]}" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="{t["cobalt"]}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="cta-clip-{theme_name}">
-      <rect x="110" y="10" width="980" height="80" rx="12"/>
-    </clipPath>
-  </defs>
-  <style>
-    .cta-border-scan {{
-      stroke-dasharray: 280 1840;
-      animation: borderOrbit 5.6s linear infinite;
-    }}
-    .cta-chevron {{
-      animation: chevronNudge 1.8s ease-in-out infinite;
-    }}
-    @keyframes borderOrbit {{
-      from {{ stroke-dashoffset: 0; }}
-      to {{ stroke-dashoffset: -2120; }}
-    }}
-    @keyframes chevronNudge {{
-      0%, 100% {{ transform: translateX(0px); opacity: 0.78; }}
-      50% {{ transform: translateX(5px); opacity: 1; }}
-    }}
-  </style>
-
-  <rect x="110" y="10" width="980" height="80" rx="12" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.4"/>
-  <rect x="114" y="14" width="972" height="72" rx="10" fill="url(#cta-dots-{theme_name})"/>
-  <rect class="cta-border-scan" x="110" y="10" width="980" height="80" rx="12" fill="none" stroke="{t["teal"]}" stroke-width="2"/>
-
-  <g clip-path="url(#cta-clip-{theme_name})">
-    <rect x="-260" y="10" width="240" height="80" fill="url(#cta-sheen-{theme_name})" transform="skewX(-18)">
-      <animate attributeName="x" from="-260" to="1180" dur="4.4s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-
-  <path d="M 124 26 L 124 18 L 136 18 M 1076 74 L 1076 82 L 1064 82" fill="none" stroke="{t["teal"]}" stroke-width="1.6" stroke-linecap="round"/>
-
-  <circle cx="164" cy="50" r="5" fill="{t["verified"]}"/>
-  <circle cx="164" cy="50" r="5" fill="none" stroke="{t["verified"]}" stroke-width="1.8">
-    <animate attributeName="r" values="5;14" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite"/>
-  </circle>
-
-  <text x="196" y="42" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.11em" fill="{t["teal"]}">COMMAND // INTERACTIVE PORTFOLIO &amp; ARCHITECTURE PORTAL</text>
-  <text x="196" y="66" font-family="{SANS_FONT}" font-size="19" font-weight="700" letter-spacing="-0.01em" fill="{t["ink_primary"]}">Launch {esc(domain_label, 34)} — Systems, Security Labs &amp; Advisory</text>
-
-  <g class="cta-chevron">
-    <rect x="926" y="31" width="138" height="38" rx="8" fill="{t["teal_soft"]}" stroke="{t["teal"]}" stroke-width="1.2"/>
-    <text x="995" y="54" text-anchor="middle" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="{t["teal"]}">INITIALIZE &gt;&gt;</text>
-  </g>
-</svg>'''
-
-
-def render_about_dossier(theme_name, profile):
-    t = THEMES[theme_name]
-    about = profile.get("about") or {}
-    links = profile.get("links") or {}
-    full_name_raw = profile.get("full_name") or profile.get("display_name") or "Rifat Khan"
-    role_raw = profile.get("role") or "Founder & CEO, OrionTech"
-    full_name = esc(full_name_raw, 30)
-    role = esc(role_raw, 36)
-    academic = esc(about.get("academic") or profile.get("education") or "B.Sc. CSE — North South University", 74)
-    experience = esc(about.get("experience") or "Founder & CEO @ OrionTech", 74)
-    leadership = esc(about.get("leadership") or "Cadet Corporal — BNCC", 74)
-    focus_items = (about.get("focus") or [])[:4]
-    mission_steps = (about.get("mission_pipeline") or ["Networking", "NetSec", "SecOps", "Threat Intel", "Automation"])[:5]
-
-    focus_cards = []
-    for idx, item in enumerate(focus_items):
-        col = idx % 2
-        row = idx // 2
-        fx = 48 + col * 292
-        fy = 240 + row * 42
-        accent = t["teal"] if idx % 2 == 0 else t["cobalt"]
-        focus_cards.append(
-            f'<rect x="{fx}" y="{fy}" width="280" height="32" rx="6" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
-            f'<circle cx="{fx + 14}" cy="{fy + 16}" r="3" fill="{accent}"/>'
-            f'<text x="{fx + 26}" y="{fy + 20}" font-family="{SANS_FONT}" font-size="11.5" font-weight="600" fill="{t["ink_primary"]}">{esc(item, 36)}</text>'
-        )
-
-    term_lines = [
-        ("$ identity", f"{full_name_raw} · @RifatNSU701", t["teal"]),
-        ("$ role", role_raw, t["ink_primary"]),
-        ("$ portfolio", (links.get("portfolio") or "https://www.rifatkhan.tech/").replace("https://", "").rstrip("/"), t["cobalt"]),
-        ("$ linkedin", "linkedin.com/in/rifatcrs", t["cobalt"]),
-        ("$ acm", "profile.acm.org", t["ink_secondary"]),
-        ("$ email", "rifat@rifatkhan.tech · rifat@northsouth.edu", t["ink_primary"]),
-        ("$ skype", "join.skype.com/invite/yKwGii0HjADf", t["ink_secondary"]),
-    ]
-    term_xml = []
-    for idx, (cmd, val, col) in enumerate(term_lines):
-        ty = 116 + idx * 24
-        term_xml.append(
-            f'<text x="688" y="{ty}" font-family="{MONO_FONT}" font-size="10" font-weight="600" fill="{t["ink_muted"]}">{esc(cmd, 14)}</text>'
-            f'<text x="782" y="{ty}" font-family="{MONO_FONT}" font-size="10" fill="{col}">{esc(val, 52)}</text>'
-        )
-
-    pipeline_xml = []
-    px_start = 684
-    pw = 88
-    pgap = 10
-    for idx, label in enumerate(mission_steps):
-        px = px_start + idx * (pw + pgap)
-        is_core = idx == 2
-        stroke = t["teal"] if is_core else t["hairline"]
-        txt_col = t["teal"] if is_core else t["ink_secondary"]
-        pipeline_xml.append(
-            f'<rect x="{px}" y="302" width="{pw}" height="24" rx="5" fill="{t["elevated"]}" stroke="{stroke}" stroke-width="1"/>'
-            f'<text x="{px + pw / 2:.1f}" y="317.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="8.2" font-weight="600" fill="{txt_col}">{esc(label, 14)}</text>'
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" role="img" aria-label="About and Engineering Profile Dossier">
-  <style>
-    .term-blink {{
-      animation: termBlink 1.2s step-end infinite;
-    }}
-    .status-glow {{
-      animation: statusPulse 2.8s ease-in-out infinite;
-    }}
-    @keyframes termBlink {{
-      0%, 49% {{ opacity: 1; }}
-      50%, 100% {{ opacity: 0.15; }}
-    }}
-    @keyframes statusPulse {{
-      0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
-    }}
-  </style>
-  {_blueprint_frame(1200, 364, t, f"about-grid-{theme_name}", rx=12)}
-  <text x="28" y="32" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 01 // ABOUT &amp; ENGINEERING PROFILE DOSSIER</text>
-  <rect x="974" y="16" width="198" height="22" rx="11" fill="{t["verified_soft"]}" stroke="{t["verified"]}" stroke-width="1"/>
-  <circle class="status-glow" cx="989" cy="27" r="3.5" fill="{t["verified"]}"/>
-  <text x="1000" y="30.5" font-family="{MONO_FONT}" font-size="9" font-weight="700" letter-spacing="0.06em" fill="{t["verified"]}">OPEN FOR COLLABORATION</text>
-
-  <!-- Left Dossier Card -->
-  <rect x="28" y="48" width="616" height="292" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>
-  <text x="48" y="74" font-family="{MONO_FONT}" font-size="10" font-weight="600" letter-spacing="0.08em" fill="{t["teal"]}">01 // IDENTITY, ACADEMICS &amp; LEADERSHIP</text>
-  <text x="48" y="104" font-family="{SANS_FONT}" font-size="22" font-weight="700" fill="{t["ink_primary"]}">{full_name}</text>
-  <text x="312" y="103" font-family="{MONO_FONT}" font-size="11.5" font-weight="600" fill="{t["cobalt"]}">// {role}</text>
-
-  <line x1="48" y1="118" x2="624" y2="118" stroke="{t["hairline"]}" stroke-width="1"/>
-
-  <rect x="48" y="130" width="90" height="20" rx="4" fill="{t["teal_soft"]}"/>
-  <text x="93" y="143.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9" font-weight="700" fill="{t["teal"]}">ACADEMIC</text>
-  <text x="148" y="144" font-family="{SANS_FONT}" font-size="11.5" font-weight="500" fill="{t["ink_primary"]}">{academic}</text>
-
-  <rect x="48" y="158" width="90" height="20" rx="4" fill="{t["cobalt_soft"]}"/>
-  <text x="93" y="171.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9" font-weight="700" fill="{t["cobalt"]}">EXPERIENCE</text>
-  <text x="148" y="172" font-family="{SANS_FONT}" font-size="11.5" font-weight="500" fill="{t["ink_primary"]}">{experience}</text>
-
-  <rect x="48" y="186" width="90" height="20" rx="4" fill="{t["verified_soft"]}"/>
-  <text x="93" y="199.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9" font-weight="700" fill="{t["verified"]}">LEADERSHIP</text>
-  <text x="148" y="200" font-family="{SANS_FONT}" font-size="11.5" font-weight="500" fill="{t["ink_primary"]}">{leadership}</text>
-
-  <text x="48" y="228" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" letter-spacing="0.07em" fill="{t["ink_muted"]}">ACTIVE ENGINEERING &amp; RESEARCH FOCUS</text>
-  {"".join(focus_cards)}
-
-  <!-- Right Collaboration & Terminal Card -->
-  <rect x="664" y="48" width="508" height="292" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>
-  <rect x="664" y="48" width="508" height="36" rx="10" fill="{t["elevated"]}"/>
-  <rect x="664" y="72" width="508" height="12" fill="{t["elevated"]}"/>
-  <line x1="664" y1="84" x2="1172" y2="84" stroke="{t["hairline"]}" stroke-width="1"/>
-  <circle cx="686" cy="66" r="4.5" fill="{t["crimson"]}"/>
-  <circle cx="702" cy="66" r="4.5" fill="{t["amber"]}"/>
-  <circle cx="718" cy="66" r="4.5" fill="{t["verified"]}"/>
-  <text x="738" y="70" font-family="{MONO_FONT}" font-size="10" font-weight="600" letter-spacing="0.06em" fill="{t["ink_secondary"]}">COLLABORATION TERMINAL // DHAKA, BD</text>
-  <rect class="term-blink" x="1142" y="59" width="8" height="14" rx="1.5" fill="{t["teal"]}"/>
-
-  {"".join(term_xml)}
-
-  <line x1="684" y1="286" x2="1152" y2="286" stroke="{t["hairline"]}" stroke-width="1"/>
-  <line x1="728" y1="314" x2="1108" y2="314" stroke="{t["teal"]}" stroke-width="1.2" stroke-opacity="0.4"/>
-  <circle r="2.8" fill="{t["teal"]}">
-    <animateMotion path="M 728 314 L 1108 314" dur="4.2s" repeatCount="indefinite"/>
-  </circle>
-  {"".join(pipeline_xml)}
-</svg>'''
-
-
 def render_secops_pipeline(theme_name):
     t = THEMES[theme_name]
     stages = [
@@ -483,7 +270,7 @@ def render_secops_pipeline(theme_name):
     }}
   </style>
   {_blueprint_frame(1200, 220, t, f"secops-grid-{theme_name}", rx=12)}
-  <text x="28" y="32" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 02 // AUTONOMOUS THREAT ELIMINATION PROTOCOL</text>
+  <text x="28" y="32" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 01 // AUTONOMOUS THREAT ELIMINATION PROTOCOL</text>
   <text x="1172" y="32" text-anchor="end" font-family="{MONO_FONT}" font-size="10" letter-spacing="0.06em" fill="{t["teal"]}">CLOSED-LOOP ENFORCEMENT</text>
 
   <path d="M 130 95 L 1066 95" stroke="{t["hairline"]}" stroke-width="2" fill="none"/>
@@ -579,302 +366,127 @@ def render_security_arsenal(theme_name, profile):
 </svg>'''
 
 
-def _domain_icon(kind, cx, cy, color):
-    if kind == "code":
-        return (
-            f'<path d="M {cx - 5} {cy - 5} L {cx - 10} {cy} L {cx - 5} {cy + 5} '
-            f'M {cx + 5} {cy - 5} L {cx + 10} {cy} L {cx + 5} {cy + 5} '
-            f'M {cx + 2} {cy - 7} L {cx - 2} {cy + 7}" '
-            f'fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
-        )
-    if kind == "layers":
-        return (
-            f'<polygon points="{cx},{cy - 8} {cx + 10},{cy - 3} {cx},{cy + 2} {cx - 10},{cy - 3}" fill="none" stroke="{color}" stroke-width="1.5" stroke-linejoin="round"/>'
-            f'<path d="M {cx - 10} {cy + 2} L {cx} {cy + 7} L {cx + 10} {cy + 2}" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
-        )
-    if kind == "database":
-        return (
-            f'<ellipse cx="{cx}" cy="{cy - 5}" rx="8.5" ry="3.2" fill="none" stroke="{color}" stroke-width="1.5"/>'
-            f'<path d="M {cx - 8.5} {cy - 5} L {cx - 8.5} {cy + 5} C {cx - 8.5} {cy + 7.5}, {cx + 8.5} {cy + 7.5}, {cx + 8.5} {cy + 5} L {cx + 8.5} {cy - 5}" fill="none" stroke="{color}" stroke-width="1.5"/>'
-            f'<path d="M {cx - 8.5} {cy} C {cx - 8.5} {cy + 2.5}, {cx + 8.5} {cy + 2.5}, {cx + 8.5} {cy}" fill="none" stroke="{color}" stroke-width="1.3"/>'
-        )
-    return (
-        f'<path d="M {cx - 5} {cy + 6} L {cx + 6} {cy + 6} A 4.2 4.2 0 0 0 {cx + 6} {cy - 2} '
-        f'A 5.5 5.5 0 0 0 {cx - 4.5} {cy - 3} A 4.5 4.5 0 0 0 {cx - 5} {cy + 6} Z" '
-        f'fill="none" stroke="{color}" stroke-width="1.5" stroke-linejoin="round"/>'
-    )
-
-
-def render_fullstack_matrix(theme_name, profile):
+def render_systems_bus(theme_name, featured_systems):
     t = THEMES[theme_name]
-    layers = (profile.get("tech_stack") or [])[:4]
-    accent_map = {
-        "crimson": t["crimson"],
-        "teal": t["teal"],
-        "cobalt": t["cobalt"],
-        "verified": t["verified"],
-    }
+    systems = (featured_systems or [])[:4]
+    if not systems:
+        systems = [{"display_name": "NEST / AI-Driven SDN", "stack": "Python · OpenFlow · SDN"}]
 
-    total_skills = sum(len(item.get("technologies") or []) for item in layers)
-    cards = []
+    count = len(systems)
+    total_span = 928
+    gap = 18
+    card_w = (total_span - gap * (count - 1)) // count
 
-    for idx, item in enumerate(layers):
-        col = idx % 2
-        row = idx // 2
-        cx = 28 + col * 580
-        cy = 50 + row * 172
-        cw = 564
-        ch = 158
-        color = accent_map.get(item.get("accent"), t["teal"])
-        code = item.get("code") or f"0{idx + 1}"
-        title = f"{code} // {str(item.get('layer', '')).upper()}"
-        icon = _domain_icon(item.get("icon", "code"), cx + 32, cy + 29, color)
-
-        techs = item.get("technologies") or []
-        cols_per_row = 3 if len(techs) <= 6 else 4
-        inner_w = cw - 32
-        tile_gap = 10
-        tile_w = (inner_w - tile_gap * (cols_per_row - 1)) / cols_per_row
-        tile_h = 34
-
-        tiles = []
-        for t_idx, tech in enumerate(techs[:8]):
-            tc = t_idx % cols_per_row
-            tr = t_idx // cols_per_row
-            tx = cx + 16 + tc * (tile_w + tile_gap)
-            ty = cy + 62 + tr * (tile_h + 10)
-            label_text = str(tech)
-            if len(label_text) > 19:
-                label_text = label_text.replace("Android ", "")
-            font_sz = 10.5 if len(label_text) >= 14 else 11.5
-            delay = f"{(idx * 0.4 + t_idx * 0.22):.2f}s"
-            tiles.append(
-                f'<rect x="{tx:.1f}" y="{ty}" width="{tile_w:.1f}" height="{tile_h}" rx="6" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
-                f'<circle cx="{tx + 12:.1f}" cy="{ty + tile_h / 2:.1f}" r="2.8" fill="{color}">'
-                f'<animate attributeName="opacity" values="0.4;1;0.4" dur="3.6s" begin="{delay}" repeatCount="indefinite"/>'
-                f'</circle>'
-                f'<text x="{tx + 22:.1f}" y="{ty + 21}" font-family="{SANS_FONT}" font-size="{font_sz}" font-weight="600" fill="{t["ink_primary"]}">{esc(label_text, 22)}</text>'
-            )
-
-        cards.append(
-            f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>'
-            f'<rect x="{cx + 16}" y="{cy + 14}" width="32" height="30" rx="6" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
-            f'{icon}'
-            f'<text x="{cx + 58}" y="{cy + 33}" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.06em" fill="{color}">{esc(title, 36)}</text>'
-            f'<text x="{cx + cw - 16}" y="{cy + 33}" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" fill="{t["ink_muted"]}">{len(techs)} MODULES</text>'
-            f'<line x1="{cx + 16}" y1="{cy + 52}" x2="{cx + cw - 16}" y2="{cy + 52}" stroke="{t["hairline"]}" stroke-width="1"/>'
-            + "".join(tiles)
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 398" width="1200" height="398" role="img" aria-label="Full-Stack Engineering Skill Architecture Matrix">
-  {_blueprint_frame(1200, 398, t, f"matrix-grid-{theme_name}", rx=12)}
-  <text x="28" y="31" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">STACK // FULL-STACK, DATA, AI &amp; CLOUD SKILL ARCHITECTURE</text>
-  <text x="1172" y="31" text-anchor="end" font-family="{MONO_FONT}" font-size="10" letter-spacing="0.06em" fill="{t["teal"]}">{total_skills} VERIFIED TECHNOLOGIES</text>
-  {"".join(cards)}
-</svg>'''
-
-
-def render_projects_grid(theme_name, project_rows):
-    t = THEMES[theme_name]
-    systems = (project_rows or [])[:4]
-    accents = [t["teal"], t["cobalt"], t["verified"], t["amber"]]
-
-    cards = []
+    nodes = []
     for idx, sys_item in enumerate(systems):
-        col = idx % 2
-        row = idx // 2
-        cx = 28 + col * 580
-        cy = 52 + row * 174
-        cw = 564
-        ch = 160
-        accent = accents[idx % len(accents)]
-        status = str(sys_item.get("status") or "ACTIVE").upper()
-        status_col = t["verified"] if "LIVE" in status or "ACTIVE" in status else (t["cobalt"] if "OPEN" in status else t["amber"])
-        stars = int(sys_item.get("stars") or 0)
-        pushed = sys_item.get("pushed") or "—"
-        title = sys_item.get("display_name") or sys_item.get("repo") or "System"
-        repo_slug = f"RifatNSU701/{sys_item.get('repo', '')}"
-        scope_lines = wrap_lines(sys_item.get("scope") or "Production engineering repository", 74, max_lines=2)
-
-        tags = [part.strip() for part in str(sys_item.get("stack") or "").split("·") if part.strip()][:4]
-        tag_xml = []
-        tx = cx + 18
-        for tag in tags:
-            tw = max(46, len(tag) * 6.8 + 18)
-            if tx + tw > cx + cw - 150:
-                break
-            tag_xml.append(
-                f'<rect x="{tx:.1f}" y="{cy + 120}" width="{tw:.1f}" height="22" rx="5" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
-                f'<text x="{tx + tw / 2:.1f}" y="{cy + 134.5}" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{t["ink_secondary"]}">{esc(tag, 18)}</text>'
-            )
-            tx += tw + 8
-
-        demo_url = (sys_item.get("demo_url") or "").strip()
-        if demo_url:
-            link_hint = demo_url.replace("https://", "").replace("http://", "").rstrip("/")
-        elif pushed != "—":
-            link_hint = f"PUSH: {pushed}"
-        else:
-            link_hint = "PRIVATE // PORTFOLIO"
-        delay = f"{idx * 0.65:.2f}s"
-
-        cards.append(
-            f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>'
-            f'<rect x="{cx}" y="{cy + 14}" width="3.5" height="{ch - 28}" rx="1.75" fill="{accent}"/>'
-            f'<circle cx="{cx + 24}" cy="{cy + 26}" r="3.5" fill="{status_col}">'
-            f'<animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="{delay}" repeatCount="indefinite"/>'
+        sx = 36 + idx * (card_w + gap)
+        tap_x = sx + card_w // 2
+        name = esc(sys_item.get("display_name") or sys_item.get("repo") or "System", 26)
+        stack = esc(sys_item.get("stack") or sys_item.get("primary_language") or "Production", 30)
+        delay = f"{idx * 0.8:.1f}s"
+        nodes.append(
+            f'<line x1="{tap_x}" y1="112" x2="{tap_x}" y2="128" stroke="{t["hairline"]}" stroke-width="1.4"/>'
+            f'<circle cx="{tap_x}" cy="128" r="3.5" fill="{t["teal"]}"/>'
+            f'<rect x="{sx}" y="48" width="{card_w}" height="64" rx="8" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>'
+            f'<circle cx="{sx + card_w - 16}" cy="64" r="3" fill="{t["teal"]}">'
+            f'<animate attributeName="opacity" values="0.3;1;0.3" dur="3s" begin="{delay}" repeatCount="indefinite"/>'
             f'</circle>'
-            f'<text x="{cx + 35}" y="{cy + 29.5}" font-family="{MONO_FONT}" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="{status_col}">{esc(status, 18)}</text>'
-            f'<text x="{cx + 150}" y="{cy + 29.5}" font-family="{MONO_FONT}" font-size="9.5" fill="{t["ink_muted"]}">{esc(repo_slug, 38)}</text>'
-            f'<rect x="{cx + cw - 148}" y="{cy + 15}" width="64" height="22" rx="5" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
-            f'<text x="{cx + cw - 116}" y="{cy + 29.5}" text-anchor="middle" font-family="{MONO_FONT}" font-size="10" font-weight="700" fill="{t["amber"]}">* {stars}</text>'
-            f'<rect x="{cx + cw - 78}" y="{cy + 15}" width="62" height="22" rx="5" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
-            f'<text x="{cx + cw - 47}" y="{cy + 29.5}" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.2" fill="{t["ink_secondary"]}">{esc(pushed if pushed != "—" else "PRIV", 10)}</text>'
-            f'<text x="{cx + 18}" y="{cy + 58}" font-family="{SANS_FONT}" font-size="16.5" font-weight="700" fill="{t["ink_primary"]}">{esc(title, 34)}</text>'
-            f'<text x="{cx + 18}" y="{cy + 81}" font-family="{SANS_FONT}" font-size="12" fill="{t["ink_secondary"]}">{esc(scope_lines[0])}</text>'
-            + (f'<text x="{cx + 18}" y="{cy + 98}" font-family="{SANS_FONT}" font-size="12" fill="{t["ink_secondary"]}">{esc(scope_lines[1])}</text>' if len(scope_lines) > 1 else "")
-            + "".join(tag_xml)
-            + f'<text x="{cx + cw - 18}" y="{cy + 134.5}" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{accent}">{esc(link_hint, 28)}</text>'
+            f'<text x="{sx + 14}" y="72" font-family="{SANS_FONT}" font-size="13" font-weight="700" fill="{t["ink_primary"]}">{name}</text>'
+            f'<text x="{sx + 14}" y="94" font-family="{MONO_FONT}" font-size="10" fill="{t["ink_muted"]}">{stack}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 404" width="1200" height="404" role="img" aria-label="Active Production Systems Cards Grid">
-  {_blueprint_frame(1200, 404, t, f"proj-grid-{theme_name}", rx=12)}
-  <text x="28" y="32" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 03 // ACTIVE PRODUCTION SYSTEMS &amp; DEPLOYMENTS</text>
-  <rect x="996" y="16" width="176" height="22" rx="11" fill="{t["surface"]}" stroke="{t["verified"]}" stroke-width="1"/>
-  <circle cx="1011" cy="27" r="3.5" fill="{t["verified"]}">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" width="1200" height="160" role="img" aria-label="Active Systems Telemetry Bus">
+  {_blueprint_frame(1200, 160, t, f"sysbus-grid-{theme_name}", rx=12)}
+  <text x="28" y="30" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 02 // ACTIVE SYSTEMS TELEMETRY BUS</text>
+
+  <line x1="48" y1="128" x2="996" y2="128" stroke="{t["hairline"]}" stroke-width="2"/>
+  <g>
+    <circle r="3.8" fill="{t["teal"]}">
+      <animateMotion path="M 48 128 L 996 128" dur="4.8s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.8" fill="{t["cobalt"]}">
+      <animateMotion path="M 48 128 L 996 128" dur="4.8s" begin="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.8" fill="{t["teal"]}">
+      <animateMotion path="M 48 128 L 996 128" dur="4.8s" begin="3.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  {"".join(nodes)}
+
+  <rect x="996" y="48" width="172" height="90" rx="8" fill="{t["surface"]}" stroke="{t["verified"]}" stroke-width="1.3"/>
+  <circle cx="996" cy="128" r="3.5" fill="{t["verified"]}"/>
+  <circle cx="1018" cy="70" r="4" fill="{t["verified"]}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
   </circle>
-  <text x="1022" y="30.5" font-family="{MONO_FONT}" font-size="9" font-weight="700" letter-spacing="0.06em" fill="{t["verified"]}">LIVE SYNC // GITHUB API</text>
-  {"".join(cards)}
+  <text x="1030" y="74" font-family="{MONO_FONT}" font-size="10" font-weight="600" letter-spacing="0.06em" fill="{t["verified"]}">SYNC STATUS</text>
+  <text x="1014" y="101" font-family="{SANS_FONT}" font-size="16" font-weight="700" fill="{t["ink_primary"]}">LIVE // AUTO</text>
+  <text x="1014" y="122" font-family="{MONO_FONT}" font-size="9.5" fill="{t["ink_muted"]}">GITHUB REST + GQL</text>
 </svg>'''
 
 
-def render_cert_cards(theme_name, certifications):
+def render_credential_ledger(theme_name, cert_count):
     t = THEMES[theme_name]
-    certs = certifications or []
-    accent_map = {
-        "teal": t["teal"],
-        "cobalt": t["cobalt"],
-        "crimson": t["crimson"],
-        "verified": t["verified"],
-        "amber": t["amber"],
-    }
-    soft_map = {
-        "teal": t["teal_soft"],
-        "cobalt": t["cobalt_soft"],
-        "crimson": t["crimson_soft"],
-        "verified": t["verified_soft"],
-        "amber": t["amber_soft"],
-    }
-
-    completed_count = sum(1 for c in certs if str(c.get("status", "COMPLETED")).upper() == "COMPLETED")
-    in_progress_count = max(0, len(certs) - completed_count)
-
-    cols = 3
-    rows = max(1, math.ceil(len(certs) / cols))
-    card_w = 368
-    card_h = 172
-    gap_x = 20
-    gap_y = 18
-    top_y = 92
-    height = top_y + rows * card_h + (rows - 1) * gap_y + 24
-
-    cards_xml = []
-    for idx, cert in enumerate(certs):
-        col = idx % cols
-        row = idx // cols
-        cx = 28 + col * (card_w + gap_x)
-        cy = top_y + row * (card_h + gap_y)
-        ak = cert.get("accent") or "teal"
-        color = accent_map.get(ak, t["teal"])
-        soft = soft_map.get(ak, t["teal_soft"])
-        badge = esc(cert.get("badge") or f"C{idx + 1}", 6)
-        status = str(cert.get("status") or "COMPLETED").upper()
-        is_prog = "PROGRESS" in status
-        status_col = t["amber"] if is_prog else t["verified"]
-        status_soft = t["amber_soft"] if is_prog else t["verified_soft"]
-        title_lines = wrap_lines(cert.get("title") or "Verified Credential", 32, max_lines=2)
-        issuer = esc(cert.get("issuer") or "Issuer", 36)
-        cred_id = esc(cert.get("credential_id") or "Verified", 38)
-        issued = esc(cert.get("issued") or "Verified", 20)
-        bar_w = 110 if is_prog else 332
-        delay = f"{idx * 0.55:.2f}s"
-
-        cards_xml.append(
-            f'<rect x="{cx}" y="{cy}" width="{card_w}" height="{card_h}" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>'
-            f'<rect x="{cx + 16}" y="{cy + 14}" width="48" height="48" rx="10" fill="{soft}" stroke="{color}" stroke-width="1.2"/>'
-            f'<text x="{cx + 40}" y="{cy + 43}" text-anchor="middle" font-family="{MONO_FONT}" font-size="12" font-weight="800" fill="{color}">{badge}</text>'
-            f'<text x="{cx + 76}" y="{cy + 27}" font-family="{MONO_FONT}" font-size="9.2" font-weight="600" letter-spacing="0.08em" fill="{t["ink_muted"]}">CREDENTIAL {idx + 1:02d}</text>'
-            f'<rect x="{cx + card_w - 114}" y="{cy + 14}" width="98" height="20" rx="10" fill="{status_soft}" stroke="{status_col}" stroke-width="1"/>'
-            f'<circle cx="{cx + card_w - 101}" cy="{cy + 24}" r="3" fill="{status_col}">'
-            f'<animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>'
-            f'</circle>'
-            f'<text x="{cx + card_w - 92}" y="{cy + 27.5}" font-family="{MONO_FONT}" font-size="8.2" font-weight="700" fill="{status_col}">{esc(status, 14)}</text>'
-            f'<text x="{cx + 76}" y="{cy + 47}" font-family="{SANS_FONT}" font-size="13.5" font-weight="700" fill="{t["ink_primary"]}">{esc(title_lines[0])}</text>'
-            + (f'<text x="{cx + 76}" y="{cy + 63}" font-family="{SANS_FONT}" font-size="13.5" font-weight="700" fill="{t["ink_primary"]}">{esc(title_lines[1])}</text>' if len(title_lines) > 1 else "")
-            + f'<text x="{cx + 16}" y="{cy + 88}" font-family="{SANS_FONT}" font-size="11.5" font-weight="600" fill="{t["ink_secondary"]}">{issuer}</text>'
-            f'<text x="{cx + card_w - 16}" y="{cy + 88}" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{color}">{issued}</text>'
-            f'<rect x="{cx + 16}" y="{cy + 100}" width="{card_w - 32}" height="28" rx="6" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
-            f'<text x="{cx + 26}" y="{cy + 117.5}" font-family="{MONO_FONT}" font-size="9.5" fill="{t["ink_muted"]}">ID // <tspan fill="{t["ink_primary"]}" font-weight="600">{cred_id}</tspan></text>'
-            f'<rect x="{cx + 18}" y="{cy + 144}" width="332" height="5" rx="2.5" fill="{t["elevated"]}"/>'
-            f'<rect x="{cx + 18}" y="{cy + 144}" width="{bar_w}" height="5" rx="2.5" fill="{color}"/>'
+    bars = []
+    for idx in range(8):
+        bx = 1002 + idx * 18
+        bh = 10 + ((idx * 7) % 14)
+        by = 86 - bh
+        dur = 2.0 + (idx % 4) * 0.45
+        bars.append(
+            f'<rect x="{bx}" y="{by}" width="8" height="{bh}" rx="1.5" fill="{t["teal"]}" opacity="0.75">'
+            f'<animate attributeName="opacity" values="0.25;0.95;0.25" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+            f'</rect>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {height}" width="1200" height="{height}" role="img" aria-label="Verified Credentials and Certifications Showcase">
-  {_blueprint_frame(1200, height, t, f"certs-grid-{theme_name}", rx=12)}
-  <text x="28" y="34" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 04 // CRYPTOGRAPHIC CREDENTIAL LEDGER</text>
-  <text x="28" y="64" font-family="{SANS_FONT}" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="{t["ink_primary"]}">Verified Credentials &amp; Security Certifications ({len(certs):02d} Records)</text>
-  <rect x="884" y="24" width="288" height="40" rx="8" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>
-  <circle cx="904" cy="44" r="4" fill="{t["verified"]}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="918" y="48" font-family="{MONO_FONT}" font-size="10" font-weight="700" letter-spacing="0.05em" fill="{t["verified"]}">{completed_count} COMPLETED · {in_progress_count} IN PROGRESS</text>
-  {"".join(cards_xml)}
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" width="1200" height="130" role="img" aria-label="Cryptographic Credential Ledger Banner">
+  {_blueprint_frame(1200, 130, t, f"cert-grid-{theme_name}", rx=12)}
+
+  <rect x="34" y="25" width="80" height="80" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>
+  <polygon points="74,39 96,52 96,78 74,91 52,78 52,52" fill="{t["elevated"]}" stroke="{t["teal"]}" stroke-width="1.5"/>
+  <circle cx="74" cy="65" r="9" fill="none" stroke="{t["cobalt"]}" stroke-width="1.4"/>
+  <path d="M 70 65 L 73 68 L 79 61" fill="none" stroke="{t["verified"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="42" y1="34" x2="106" y2="34" stroke="{t["teal"]}" stroke-width="1.8" stroke-opacity="0.75">
+    <animate attributeName="y1" values="34;96;34" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="34;96;34" dur="4.5s" repeatCount="indefinite"/>
+  </line>
+
+  <text x="136" y="42" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 03 // CRYPTOGRAPHIC CREDENTIAL LEDGER</text>
+  <text x="136" y="72" font-family="{SANS_FONT}" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="{t["ink_primary"]}">VERIFIED CREDENTIAL LEDGER // {int(cert_count):02d} RECORDS</text>
+  <text x="136" y="96" font-family="{MONO_FONT}" font-size="10.5" fill="{t["ink_secondary"]}">INSPECTABLE VERIFICATION PROOFS · ISSUER &amp; CREDENTIAL ID INDEX</text>
+
+  <rect x="976" y="25" width="192" height="80" rx="8" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.2"/>
+  <text x="1002" y="48" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="{t["verified"]}">INTEGRITY: VERIFIED</text>
+  {"".join(bars)}
 </svg>'''
 
 
 def render_telemetry_console(theme_name, telemetry):
     t = THEMES[theme_name]
-    height = 576
-
-    total_commits = telemetry.get("total_commits") or telemetry.get("contributions_1y") or 0
-    if telemetry.get("streak_available"):
-        streak_label = "STREAK (CUR / MAX)"
-        streak_val = f"{int(telemetry.get('current_streak') or 0)}d / {int(telemetry.get('longest_streak') or 0)}d"
-    else:
-        streak_label = "ACTIVE WEEKS"
-        streak_val = f"{int(telemetry.get('active_weeks') or 0)} / {len(telemetry.get('weekly_commits') or [])}W"
-
     kpis = [
-        ("TOTAL COMMITS", _fmt_num(total_commits), t["teal"]),
-        (streak_label, streak_val, t["verified"]),
-        ("PUBLIC REPOS", _fmt_num(telemetry.get("public_repos", 0)), t["cobalt"]),
-        ("TOTAL STARS", _fmt_num(telemetry.get("total_stars", 0)), t["amber"]),
-        ("FOLLOWERS", _fmt_num(telemetry.get("followers", 0)), t["ink_primary"]),
+        ("PUBLIC REPOS", _fmt_num(telemetry.get("public_repos", 0))),
+        ("TOTAL STARS", _fmt_num(telemetry.get("total_stars", 0))),
+        (telemetry.get("contributions_label", "CONTRIBUTIONS (1Y)"), _fmt_num(telemetry.get("contributions_1y", 0))),
+        ("FOLLOWERS", _fmt_num(telemetry.get("followers", 0))),
     ]
 
     kpi_xml = []
-    kpi_w = 217
-    kpi_gap = 14
-    for idx, (label, val, accent) in enumerate(kpis):
-        kx = 28 + idx * (kpi_w + kpi_gap)
+    for idx, (label, val) in enumerate(kpis):
+        kx = 32 + idx * 140
         kpi_xml.append(
-            f'<rect x="{kx}" y="48" width="{kpi_w}" height="64" rx="8" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.1"/>'
-            f'<rect x="{kx}" y="58" width="3" height="44" rx="1.5" fill="{accent}"/>'
-            f'<text x="{kx + 14}" y="68" font-family="{MONO_FONT}" font-size="9.2" letter-spacing="0.06em" fill="{t["ink_muted"]}">{esc(label, 20)}</text>'
-            f'<text x="{kx + 14}" y="97" font-family="{SANS_FONT}" font-size="21" font-weight="700" fill="{t["ink_primary"]}">{esc(val, 16)}</text>'
+            f'<rect x="{kx}" y="52" width="128" height="66" rx="8" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1"/>'
+            f'<text x="{kx + 12}" y="72" font-family="{MONO_FONT}" font-size="9" letter-spacing="0.05em" fill="{t["ink_muted"]}">{esc(label, 18)}</text>'
+            f'<text x="{kx + 12}" y="102" font-family="{SANS_FONT}" font-size="21" font-weight="700" fill="{t["ink_primary"]}">{esc(val)}</text>'
         )
 
-    # Full-width Commit Velocity Area Chart
     series = [int(v) for v in (telemetry.get("weekly_commits") or [0] * 18)]
     if len(series) < 2:
         series = [0, 0]
     max_val = max(series) if max(series) > 0 else 1
     avg_val = sum(series) / len(series)
-    peak_idx = series.index(max(series))
 
-    plot_x0, plot_x1 = 68, 1146
-    plot_y0, plot_y1 = 166, 266
+    plot_x0, plot_x1 = 52, 560
+    plot_y0, plot_y1 = 178, 272
     step_x = (plot_x1 - plot_x0) / (len(series) - 1)
 
     pts = []
@@ -887,150 +499,74 @@ def render_telemetry_console(theme_name, telemetry):
     area_d = f"{line_d} L {pts[-1][0]} {plot_y1} L {pts[0][0]} {plot_y1} Z"
 
     grid_lines = []
-    for frac, tick_val in ((0.0, max_val), (0.5, max_val / 2.0), (1.0, 0)):
+    for frac in (0.0, 0.5, 1.0):
         gy = round(plot_y0 + frac * (plot_y1 - plot_y0), 1)
         grid_lines.append(
-            f'<line x1="{plot_x0}" y1="{gy}" x2="{plot_x1}" y2="{gy}" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="4 4"/>'
-            f'<text x="{plot_x0 - 8}" y="{gy + 3.5}" text-anchor="end" font-family="{MONO_FONT}" font-size="8.5" fill="{t["ink_muted"]}">{int(round(tick_val))}</text>'
+            f'<line x1="{plot_x0}" y1="{gy}" x2="{plot_x1}" y2="{gy}" stroke="{t["grid"]}" stroke-width="1"/>'
         )
 
-    peak_x, peak_y = pts[peak_idx]
-    badge_x = min(max(peak_x - 38, plot_x0), plot_x1 - 76)
-    badge_y = max(peak_y - 24, 148)
-
-    # Row 2 Left: Animated Donut Chart + Detailed Language Breakdown
     langs = (telemetry.get("languages") or [])[:6]
-    donut_cx, donut_cy, donut_r = 148, 434, 62
-    circumference = 2.0 * math.pi * donut_r
-    donut_segments = []
-    offset_acc = 0.0
-    for idx, lang in enumerate(langs):
-        pct = max(0.0, float(lang.get("pct") or 0.0))
-        seg_len = (pct / 100.0) * circumference
-        if seg_len < 1.0:
-            continue
-        color = esc(lang.get("color") or t["teal"])
-        donut_segments.append(
-            f'<circle cx="{donut_cx}" cy="{donut_cy}" r="{donut_r}" fill="none" '
-            f'stroke="{color}" stroke-width="18" '
-            f'stroke-dasharray="{seg_len:.2f} {circumference:.2f}" '
-            f'stroke-dashoffset="{-offset_acc:.2f}" '
-            f'transform="rotate(-90 {donut_cx} {donut_cy})">'
-            f'<animate attributeName="stroke-opacity" values="0.78;1;0.78" dur="{3.2 + idx * 0.4:.1f}s" repeatCount="indefinite"/>'
-            f'</circle>'
-        )
-        offset_acc += seg_len
-
-    top_lang_name = langs[0]["name"] if langs else "N/A"
-    top_lang_pct = f"{float(langs[0]['pct']):.1f}%" if langs else "0%"
-
     lang_rows = []
     for idx, lang in enumerate(langs):
-        ry = 358 + idx * 30
+        ry = 70 + idx * 38
         pct = float(lang.get("pct") or 0.0)
-        rc = int(lang.get("repo_count") or 1)
-        bar_w = max(4.0, round((pct / 100.0) * 356.0, 1))
-        color = esc(lang.get("color") or t["teal"])
-        repo_word = "repo" if rc == 1 else "repos"
+        bar_w = max(4.0, round((pct / 100.0) * 544.0, 1))
+        color = lang.get("color") or t["teal"]
         lang_rows.append(
-            f'<circle cx="268" cy="{ry - 4}" r="4" fill="{color}"/>'
-            f'<text x="280" y="{ry}" font-family="{SANS_FONT}" font-size="12" font-weight="600" fill="{t["ink_primary"]}">{esc(lang["name"], 18)}</text>'
-            f'<text x="454" y="{ry}" font-family="{MONO_FONT}" font-size="9.5" fill="{t["ink_muted"]}">{rc} {repo_word}</text>'
-            f'<text x="618" y="{ry}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{t["ink_secondary"]}">{pct:.1f}%</text>'
-            f'<rect x="262" y="{ry + 6}" width="356" height="5" rx="2.5" fill="{t["elevated"]}"/>'
-            f'<rect class="bar-fill" x="262" y="{ry + 6}" width="{bar_w}" height="5" rx="2.5" fill="{color}"/>'
+            f'<circle cx="630" cy="{ry - 4}" r="4.5" fill="{esc(color)}"/>'
+            f'<text x="644" y="{ry}" font-family="{SANS_FONT}" font-size="12.5" font-weight="600" fill="{t["ink_primary"]}">{esc(lang["name"], 22)}</text>'
+            f'<text x="1168" y="{ry}" text-anchor="end" font-family="{MONO_FONT}" font-size="11" fill="{t["ink_secondary"]}">{pct:.1f}%</text>'
+            f'<rect x="624" y="{ry + 9}" width="544" height="7" rx="3.5" fill="{t["elevated"]}"/>'
+            f'<rect class="bar-fill" x="624" y="{ry + 9}" width="{bar_w}" height="7" rx="3.5" fill="{esc(color)}"/>'
         )
 
-    # Row 2 Right: Activity Distribution Breakdown
-    commits_cnt = int(total_commits)
-    prs_cnt = int(telemetry.get("pull_requests") or 0)
-    issues_cnt = int(telemetry.get("issues_opened") or 0)
-    active_repos_cnt = int(telemetry.get("active_repos") or telemetry.get("public_repos") or 0)
-
-    act_items = [
-        ("01 // COMMITS", commits_cnt, t["teal"]),
-        ("02 // PULL REQUESTS", prs_cnt, t["cobalt"]),
-        ("03 // ISSUES OPENED", issues_cnt, t["crimson"]),
-        ("04 // ACTIVE REPOS", active_repos_cnt, t["verified"]),
-    ]
-    act_max = max([x[1] for x in act_items] + [1])
-    act_total = sum(x[1] for x in act_items) or 1
-
-    act_rows = []
-    for idx, (label, cnt, color) in enumerate(act_items):
-        ay = 358 + idx * 44
-        share = (cnt / act_total) * 100.0
-        bar_w = 0.0 if cnt == 0 else max(8.0, round((cnt / act_max) * 462.0, 1))
-        act_rows.append(
-            f'<text x="688" y="{ay}" font-family="{MONO_FONT}" font-size="10" font-weight="700" letter-spacing="0.05em" fill="{color}">{esc(label, 22)}</text>'
-            f'<text x="1150" y="{ay}" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{t["ink_primary"]}">{cnt:,} <tspan fill="{t["ink_muted"]}" font-weight="500">({share:.1f}%)</tspan></text>'
-            f'<rect x="688" y="{ay + 9}" width="462" height="10" rx="5" fill="{t["elevated"]}" stroke="{t["hairline"]}" stroke-width="0.8"/>'
-            + (f'<rect class="bar-fill" x="688" y="{ay + 9}" width="{bar_w}" height="10" rx="5" fill="{color}"/>' if bar_w > 0 else "")
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {height}" width="1200" height="{height}" role="img" aria-label="Deep Language and Contribution Analytics Dashboard">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Unified Developer Telemetry and Language Fingerprint">
   <style>
     .spark-sweep {{
-      stroke-dasharray: 1400;
+      stroke-dasharray: 900;
       stroke-dashoffset: 0;
       animation: sparkDraw 7s ease-in-out infinite;
     }}
     .bar-fill {{
-      animation: barPulse 5.5s ease-in-out infinite;
+      animation: barPulse 6s ease-in-out infinite;
     }}
     @keyframes sparkDraw {{
-      0% {{ stroke-dashoffset: 1400; opacity: 0.45; }}
-      30%, 88% {{ stroke-dashoffset: 0; opacity: 1; }}
-      100% {{ stroke-dashoffset: 0; opacity: 0.72; }}
+      0% {{ stroke-dashoffset: 900; opacity: 0.4; }}
+      35%, 85% {{ stroke-dashoffset: 0; opacity: 1; }}
+      100% {{ stroke-dashoffset: 0; opacity: 0.7; }}
     }}
     @keyframes barPulse {{
-      0%, 100% {{ opacity: 0.88; }}
+      0%, 100% {{ opacity: 0.92; }}
       50% {{ opacity: 1; }}
     }}
   </style>
-  {_blueprint_frame(1200, height, t, f"tele-grid-{theme_name}", rx=12)}
+  {_blueprint_frame(1200, 320, t, f"tele-grid-{theme_name}", rx=12)}
   <defs>
     <linearGradient id="spark-grad-{theme_name}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t["teal"]}" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="{t["teal"]}" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="{t["teal"]}" stop-opacity="0.0"/>
     </linearGradient>
   </defs>
+  <line x1="600" y1="24" x2="600" y2="296" stroke="{t["hairline"]}" stroke-width="1" stroke-dasharray="3 4"/>
 
-  <text x="28" y="32" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 05 // DEEP LANGUAGE &amp; CONTRIBUTION ANALYTICS</text>
-  <text x="1172" y="32" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" letter-spacing="0.06em" fill="{t["teal"]}">SOURCE: {esc(str(telemetry.get("source", "github")).upper())} // LIVE TELEMETRY</text>
-
+  <text x="32" y="36" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">§ 04 // ENGINEERING TELEMETRY</text>
+  <text x="580" y="36" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" letter-spacing="0.05em" fill="{t["teal"]}">SOURCE: {esc(str(telemetry.get("source", "github")).upper())}</text>
   {"".join(kpi_xml)}
 
-  <!-- Row 1 Full-Width Commit Velocity Chart -->
-  <rect x="28" y="124" width="1144" height="164" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.1"/>
-  <text x="46" y="146" font-family="{MONO_FONT}" font-size="10" font-weight="600" letter-spacing="0.06em" fill="{t["ink_muted"]}">COMMIT VELOCITY // {len(series)}-WEEK CADENCE</text>
-  <text x="1152" y="146" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{t["ink_secondary"]}">PEAK: {max(series)}/W · AVG: {avg_val:.1f}/W · ACTIVE WEEKS: {int(telemetry.get("active_weeks") or 0)}/{len(series)}</text>
+  <rect x="32" y="134" width="548" height="162" rx="8" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1"/>
+  <text x="48" y="156" font-family="{MONO_FONT}" font-size="9.5" letter-spacing="0.06em" fill="{t["ink_muted"]}">COMMIT VELOCITY // {len(series)}W CADENCE</text>
+  <text x="564" y="156" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" fill="{t["ink_secondary"]}">PEAK: {max(series)} · AVG: {avg_val:.1f}/W</text>
   {"".join(grid_lines)}
   <path d="{area_d}" fill="url(#spark-grad-{theme_name})"/>
-  <path class="spark-sweep" d="{line_d}" fill="none" stroke="{t["teal"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="{peak_x}" cy="{peak_y}" r="4.5" fill="{t["amber"]}" stroke="{t["bg"]}" stroke-width="1.5"/>
-  <rect x="{badge_x:.1f}" y="{badge_y:.1f}" width="76" height="18" rx="4" fill="{t["amber_soft"]}" stroke="{t["amber"]}" stroke-width="0.9"/>
-  <text x="{badge_x + 38:.1f}" y="{badge_y + 12:.1f}" text-anchor="middle" font-family="{MONO_FONT}" font-size="8.5" font-weight="700" fill="{t["amber"]}">PEAK {max(series)}</text>
-  <circle r="4.2" fill="{t["cobalt"]}">
-    <animateMotion path="{line_d}" dur="7.5s" repeatCount="indefinite"/>
+  <path class="spark-sweep" d="{line_d}" fill="none" stroke="{t["teal"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle r="4" fill="{t["cobalt"]}">
+    <animateMotion path="{line_d}" dur="6.5s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Row 2 Left: Animated Donut + Language Breakdown -->
-  <rect x="28" y="302" width="620" height="248" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.1"/>
-  <text x="46" y="326" font-family="{MONO_FONT}" font-size="10" font-weight="600" letter-spacing="0.06em" fill="{t["ink_muted"]}">LANGUAGE FINGERPRINT // DONUT &amp; REPO SHARE</text>
-  <circle cx="{donut_cx}" cy="{donut_cy}" r="{donut_r}" fill="none" stroke="{t["elevated"]}" stroke-width="18"/>
-  {"".join(donut_segments)}
-  <text x="{donut_cx}" y="{donut_cy - 4}" text-anchor="middle" font-family="{SANS_FONT}" font-size="15" font-weight="700" fill="{t["ink_primary"]}">{esc(top_lang_name, 10)}</text>
-  <text x="{donut_cx}" y="{donut_cy + 15}" text-anchor="middle" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" fill="{t["teal"]}">{esc(top_lang_pct)}</text>
+  <text x="624" y="36" font-family="{MONO_FONT}" font-size="10.5" letter-spacing="0.07em" fill="{t["ink_muted"]}">VERIFIED LANGUAGE FINGERPRINT</text>
+  <text x="1168" y="36" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" letter-spacing="0.05em" fill="{t["ink_muted"]}">EXCL. PROFILE REPO</text>
   {"".join(lang_rows)}
-  <text x="46" y="538" font-family="{MONO_FONT}" font-size="8.8" fill="{t["ink_muted"]}">BYTE-WEIGHTED AGGREGATION ACROSS NON-FORK PUBLIC REPOSITORIES</text>
-
-  <!-- Row 2 Right: Activity Distribution -->
-  <rect x="664" y="302" width="508" height="248" rx="10" fill="{t["surface"]}" stroke="{t["hairline"]}" stroke-width="1.1"/>
-  <text x="688" y="326" font-family="{MONO_FONT}" font-size="10" font-weight="600" letter-spacing="0.06em" fill="{t["ink_muted"]}">ACTIVITY DISTRIBUTION // CONTRIBUTION MIX</text>
-  {"".join(act_rows)}
-  <line x1="688" y1="518" x2="1150" y2="518" stroke="{t["hairline"]}" stroke-width="1"/>
-  <text x="688" y="537" font-family="{MONO_FONT}" font-size="8.8" fill="{t["ink_muted"]}">TELEMETRY SYNCED VIA GITHUB GRAPHQL + REST PIPELINE</text>
+  <text x="624" y="298" font-family="{MONO_FONT}" font-size="9" letter-spacing="0.04em" fill="{t["ink_muted"]}">BYTE-WEIGHTED AGGREGATION ACROSS NON-FORK PUBLIC REPOSITORIES</text>
 </svg>'''
 
 
