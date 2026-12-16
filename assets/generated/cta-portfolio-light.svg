@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="1200" height="100" role="img" aria-label="Launch Interactive Portfolio Command Button">
+  <defs>
+    <pattern id="cta-dots-light" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#E2E8F0"/>
+    </pattern>
+    <linearGradient id="cta-sheen-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0F766E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cta-clip-light">
+      <rect x="110" y="10" width="980" height="80" rx="12"/>
+    </clipPath>
+  </defs>
+  <style>
+    .cta-border-scan {
+      stroke-dasharray: 280 1840;
+      animation: borderOrbit 5.6s linear infinite;
+    }
+    .cta-chevron {
+      animation: chevronNudge 1.8s ease-in-out infinite;
+    }
+    @keyframes borderOrbit {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -2120; }
+    }
+    @keyframes chevronNudge {
+      0%, 100% { transform: translateX(0px); opacity: 0.78; }
+      50% { transform: translateX(5px); opacity: 1; }
+    }
+  </style>
+
+  <rect x="110" y="10" width="980" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="114" y="14" width="972" height="72" rx="10" fill="url(#cta-dots-light)"/>
+  <rect class="cta-border-scan" x="110" y="10" width="980" height="80" rx="12" fill="none" stroke="#0F766E" stroke-width="2"/>
+
+  <g clip-path="url(#cta-clip-light)">
+    <rect x="-260" y="10" width="240" height="80" fill="url(#cta-sheen-light)" transform="skewX(-18)">
+      <animate attributeName="x" from="-260" to="1180" dur="4.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <path d="M 124 26 L 124 18 L 136 18 M 1076 74 L 1076 82 L 1064 82" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round"/>
+
+  <circle cx="164" cy="50" r="5" fill="#047857"/>
+  <circle cx="164" cy="50" r="5" fill="none" stroke="#047857" stroke-width="1.8">
+    <animate attributeName="r" values="5;14" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="196" y="42" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.11em" fill="#0F766E">COMMAND // INTERACTIVE PORTFOLIO &amp; ARCHITECTURE PORTAL</text>
+  <text x="196" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.01em" fill="#0F172A">Launch WWW.RIFATKHAN.TECH — Systems, Security Labs &amp; Advisory</text>
+
+  <g class="cta-chevron">
+    <rect x="926" y="31" width="138" height="38" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+    <text x="995" y="54" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#0F766E">INITIALIZE &gt;&gt;</text>
+  </g>
+</svg>
