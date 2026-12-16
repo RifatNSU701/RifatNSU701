@@ -1,0 +1,35 @@
+{
+  "note": "Edit entries below in VS Code. Place optional local certificate previews inside assets/certs/ and reference as assets/certs/<filename>.",
+  "certifications": [
+    {
+      "id": "CERT-01",
+      "title": "Google Cybersecurity Professional Certificate",
+      "issuer": "Google / Coursera",
+      "credential_id": "EDIT-CREDENTIAL-ID-01",
+      "domain": "SIEM · Linux Hardening · Incident Response · Python SecOps",
+      "issued": "2025",
+      "verify_url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+      "image": ""
+    },
+    {
+      "id": "CERT-02",
+      "title": "Cisco Certified Network Associate (CCNA) Track",
+      "issuer": "Cisco Networking Academy",
+      "credential_id": "EDIT-CREDENTIAL-ID-02",
+      "domain": "Routing & Switching · VLAN Segmentation · ACLs · SDN Fundamentals",
+      "issued": "2025",
+      "verify_url": "https://www.netacad.com/",
+      "image": ""
+    },
+    {
+      "id": "CERT-03",
+      "title": "Practical Ethical Hacking & Network Penetration Testing",
+      "issuer": "TCM Security / Offensive Track",
+      "credential_id": "EDIT-CREDENTIAL-ID-03",
+      "domain": "Reconnaissance · Web App Exploitation · Active Directory · Nmap",
+      "issued": "2024",
+      "verify_url": "https://certifications.tcm-sec.com/",
+      "image": ""
+    }
+  ]
+}

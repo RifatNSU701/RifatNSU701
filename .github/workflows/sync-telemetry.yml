@@ -1,0 +1,49 @@
+name: Sync Live Telemetry & Profile
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/**"
+      - "scripts/**"
+
+concurrency:
+  group: sync-telemetry
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync GitHub telemetry and render SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_profile.py
+
+      - name: Validate generated build
+        run: python scripts/validate_build.py
+
+      - name: Commit and push telemetry updates
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "RifatNSU701"
+            git config user.email "122586788+RifatNSU701@users.noreply.github.com"
+            git add README.md assets/generated/
+            git commit -m "chore(telemetry): sync live profile and vector schematics"
+            git push
+          else
+            echo "No telemetry changes detected; skipping commit."
+          fi

@@ -1,0 +1,54 @@
+name: Sync 3D Contribution & Snake Graphs
+
+on:
+  schedule:
+    - cron: "7 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-graphs
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync-graphs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate autonomous contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/generated/snake-light.svg?palette=github-light&color_snake=#0f766e&color_dots=#f1f5f9,#99f6e4,#2dd4bf,#0f766e,#115e59
+            assets/generated/snake-dark.svg?palette=github-dark&color_snake=#2dd4bf&color_dots=#161b22,#134e4a,#0f766e,#14b8a6,#2dd4bf
+
+      - name: Generate 3D contribution telemetry
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate generated build
+        run: python scripts/validate_build.py
+
+      - name: Commit and push graph updates
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "RifatNSU701"
+            git config user.email "122586788+RifatNSU701@users.noreply.github.com"
+            git add assets/generated/ profile-3d-contrib/
+            git commit -m "chore(graphs): refresh 3D contribution telemetry and snake"
+            git push
+          else
+            echo "No graph changes detected; skipping commit."
+          fi

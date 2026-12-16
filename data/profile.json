@@ -1,0 +1,106 @@
+{
+  "username": "RifatNSU701",
+  "display_name": "Rifat Khan",
+  "role": "Founder & CEO, OrionTech",
+  "tagline": "Cybersecurity · Networking · AI-Driven SDN",
+  "education": "BSc CSE · North South University",
+  "location": "DHAKA, BD",
+  "node_label": "NODE // RIFATNSU701 · DHAKA, BD",
+  "links": {
+    "portfolio": "https://www.rifatkhan.tech/",
+    "linkedin": "https://www.linkedin.com/in/rifat-k-9a0b48270",
+    "email": "mailto:contact@rifatkhan.tech",
+    "profile_views": "https://komarev.com/ghpvc/?username=RifatNSU701&style=flat-square&color=0f766e&label=PROFILE+VIEWS"
+  },
+  "featured_systems": [
+    {
+      "repo": "NEST",
+      "display_name": "NEST / AI-Driven SDN",
+      "architecture_scope": "Autonomous Software-Defined Networking control plane with ML-driven anomaly telemetry and OpenFlow rule synthesis",
+      "stack": "Python · OpenFlow · Scikit-learn · SDN",
+      "demo_url": ""
+    },
+    {
+      "repo": "FinBlend",
+      "display_name": "FinBlend",
+      "architecture_scope": "Financial intelligence & transaction reconciliation engine with structured analytics and audit pipelines",
+      "stack": "TypeScript · Next.js · PostgreSQL · Supabase",
+      "demo_url": ""
+    },
+    {
+      "repo": "MeherGadget",
+      "display_name": "MeherGadget",
+      "architecture_scope": "Full-stack commerce architecture with hardened auth boundaries, inventory indexing, and edge deployment",
+      "stack": "TypeScript · React · Next.js · Vercel",
+      "demo_url": ""
+    }
+  ],
+  "max_projects_in_table": 6,
+  "excluded_repos": [
+    "RifatNSU701"
+  ],
+  "tech_stack": [
+    {
+      "layer": "Core Languages",
+      "technologies": "Python · C · C++ · TypeScript · Dart · SQL"
+    },
+    {
+      "layer": "Web & Mobile Systems",
+      "technologies": "Next.js · React · Flutter"
+    },
+    {
+      "layer": "Data, Databases & AI",
+      "technologies": "Oracle SQL · PostgreSQL · Supabase · Scikit-learn"
+    },
+    {
+      "layer": "Cloud, DevOps & Labs",
+      "technologies": "Linux · GitHub Actions · Vercel · Docker · VirtualBox"
+    }
+  ],
+  "security_arsenal": [
+    {
+      "code": "01",
+      "title": "OFFENSIVE SECURITY & RECON",
+      "tools": "Kali Linux · Burp Suite · Metasploit · Nmap",
+      "accent": "crimson",
+      "emblem": "crosshair"
+    },
+    {
+      "code": "02",
+      "title": "SIEM, SOC & THREAT INTEL",
+      "tools": "Splunk · Wazuh · Elastic SIEM · Wireshark",
+      "accent": "teal",
+      "emblem": "radar"
+    },
+    {
+      "code": "03",
+      "title": "NETWORK ARCH & FIREWALLS",
+      "tools": "pfSense · Cisco · Packet Tracer · OpenSSH",
+      "accent": "cobalt",
+      "emblem": "mesh"
+    },
+    {
+      "code": "04",
+      "title": "HARDENED SYSTEMS",
+      "tools": "Linux Kernel · Ubuntu Server · Bash",
+      "accent": "verified",
+      "emblem": "shield"
+    }
+  ],
+  "fallback_telemetry": {
+    "public_repos": 12,
+    "total_stars": 0,
+    "contributions_1y": 180,
+    "contributions_label": "CONTRIBUTIONS (1Y)",
+    "followers": 5,
+    "weekly_commits": [4, 7, 5, 9, 12, 8, 14, 10, 16, 11, 15, 19, 13, 18, 22, 17, 20, 24],
+    "languages": [
+      { "name": "Python", "bytes": 48000, "color": "#3572A5" },
+      { "name": "TypeScript", "bytes": 32000, "color": "#3178C6" },
+      { "name": "C++", "bytes": 18000, "color": "#F34B7D" },
+      { "name": "Dart", "bytes": 14000, "color": "#00B4AB" },
+      { "name": "Shell", "bytes": 8000, "color": "#89E051" },
+      { "name": "C", "bytes": 6000, "color": "#555555" }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Unified Developer Telemetry and Language Fingerprint">
+  <style>
+    .spark-sweep {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 0;
+      animation: sparkDraw 7s ease-in-out infinite;
+    }
+    .bar-fill {
+      animation: barPulse 6s ease-in-out infinite;
+    }
+    @keyframes sparkDraw {
+      0% { stroke-dashoffset: 900; opacity: 0.4; }
+      35%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.7; }
+    }
+    @keyframes barPulse {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <pattern id="tele-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#21262D"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="318" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="12" y="12" width="1176" height="296" rx="8" fill="url(#tele-grid-dark)"/>
+  <path d="M 15 20 L 25 20 M 20 15 L 20 25" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1175 20 L 1185 20 M 1180 15 L 1180 25" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 15 300 L 25 300 M 20 295 L 20 305" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1175 300 L 1185 300 M 1180 295 L 1180 305" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="spark-grad-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <line x1="600" y1="24" x2="600" y2="296" stroke="#30363D" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <text x="32" y="36" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.07em" fill="#8B949E">§ 04 // ENGINEERING TELEMETRY</text>
+  <text x="580" y="36" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.05em" fill="#2DD4BF">SOURCE: REST</text>
+  <rect x="32" y="52" width="128" height="66" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/><text x="44" y="72" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" letter-spacing="0.05em" fill="#8B949E">PUBLIC REPOS</text><text x="44" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#E6EDF3">10</text><rect x="172" y="52" width="128" height="66" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/><text x="184" y="72" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" letter-spacing="0.05em" fill="#8B949E">TOTAL STARS</text><text x="184" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#E6EDF3">25</text><rect x="312" y="52" width="128" height="66" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/><text x="324" y="72" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" letter-spacing="0.05em" fill="#8B949E">COMMITS (18W)</text><text x="324" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#E6EDF3">444</text><rect x="452" y="52" width="128" height="66" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/><text x="464" y="72" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" letter-spacing="0.05em" fill="#8B949E">FOLLOWERS</text><text x="464" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#E6EDF3">22</text>
+
+  <rect x="32" y="134" width="548" height="162" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="48" y="156" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.06em" fill="#8B949E">COMMIT VELOCITY // 18W CADENCE</text>
+  <text x="564" y="156" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#C9D1D9">PEAK: 188 · AVG: 24.7/W</text>
+  <line x1="52" y1="178.0" x2="560" y2="178.0" stroke="#21262D" stroke-width="1"/><line x1="52" y1="225.0" x2="560" y2="225.0" stroke="#21262D" stroke-width="1"/><line x1="52" y1="272.0" x2="560" y2="272.0" stroke="#21262D" stroke-width="1"/>
+  <path d="M 52.0 272.0 L 81.88 272.0 L 111.76 178.0 L 141.65 217.5 L 171.53 237.5 L 201.41 272.0 L 231.29 272.0 L 261.18 272.0 L 291.06 266.5 L 320.94 271.0 L 350.82 252.0 L 380.71 272.0 L 410.59 271.0 L 440.47 269.5 L 470.35 271.0 L 500.24 270.0 L 530.12 268.0 L 560.0 270.0 L 560.0 272 L 52.0 272 Z" fill="url(#spark-grad-dark)"/>
+  <path class="spark-sweep" d="M 52.0 272.0 L 81.88 272.0 L 111.76 178.0 L 141.65 217.5 L 171.53 237.5 L 201.41 272.0 L 231.29 272.0 L 261.18 272.0 L 291.06 266.5 L 320.94 271.0 L 350.82 252.0 L 380.71 272.0 L 410.59 271.0 L 440.47 269.5 L 470.35 271.0 L 500.24 270.0 L 530.12 268.0 L 560.0 270.0" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle r="4" fill="#58A6FF">
+    <animateMotion path="M 52.0 272.0 L 81.88 272.0 L 111.76 178.0 L 141.65 217.5 L 171.53 237.5 L 201.41 272.0 L 231.29 272.0 L 261.18 272.0 L 291.06 266.5 L 320.94 271.0 L 350.82 252.0 L 380.71 272.0 L 410.59 271.0 L 440.47 269.5 L 470.35 271.0 L 500.24 270.0 L 530.12 268.0 L 560.0 270.0" dur="6.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="624" y="36" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.07em" fill="#8B949E">VERIFIED LANGUAGE FINGERPRINT</text>
+  <text x="1168" y="36" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.05em" fill="#8B949E">EXCL. PROFILE REPO</text>
+  <circle cx="630" cy="66" r="4.5" fill="#3178C6"/><text x="644" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">TypeScript</text><text x="1168" y="70" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#C9D1D9">68.0%</text><rect x="624" y="79" width="544" height="7" rx="3.5" fill="#1C2128"/><rect class="bar-fill" x="624" y="79" width="369.9" height="7" rx="3.5" fill="#3178C6"/><circle cx="630" cy="104" r="4.5" fill="#B07219"/><text x="644" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">Java</text><text x="1168" y="108" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#C9D1D9">16.0%</text><rect x="624" y="117" width="544" height="7" rx="3.5" fill="#1C2128"/><rect class="bar-fill" x="624" y="117" width="87.0" height="7" rx="3.5" fill="#B07219"/><circle cx="630" cy="142" r="4.5" fill="#555555"/><text x="644" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">C</text><text x="1168" y="146" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#C9D1D9">4.0%</text><rect x="624" y="155" width="544" height="7" rx="3.5" fill="#1C2128"/><rect class="bar-fill" x="624" y="155" width="21.8" height="7" rx="3.5" fill="#555555"/><circle cx="630" cy="180" r="4.5" fill="#3572A5"/><text x="644" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">Python</text><text x="1168" y="184" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#C9D1D9">4.0%</text><rect x="624" y="193" width="544" height="7" rx="3.5" fill="#1C2128"/><rect class="bar-fill" x="624" y="193" width="21.8" height="7" rx="3.5" fill="#3572A5"/><circle cx="630" cy="218" r="4.5" fill="#DEA584"/><text x="644" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">Rust</text><text x="1168" y="222" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#C9D1D9">2.3%</text><rect x="624" y="231" width="544" height="7" rx="3.5" fill="#1C2128"/><rect class="bar-fill" x="624" y="231" width="12.5" height="7" rx="3.5" fill="#DEA584"/><circle cx="630" cy="256" r="4.5" fill="#E34C26"/><text x="644" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6EDF3">HTML</text><text x="1168" y="260" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#C9D1D9">1.8%</text><rect x="624" y="269" width="544" height="7" rx="3.5" fill="#1C2128"/><rect class="bar-fill" x="624" y="269" width="9.8" height="7" rx="3.5" fill="#E34C26"/>
+  <text x="624" y="298" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" letter-spacing="0.04em" fill="#8B949E">BYTE-WEIGHTED AGGREGATION ACROSS NON-FORK PUBLIC REPOSITORIES</text>
+</svg>
