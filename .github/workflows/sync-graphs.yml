@@ -44,10 +44,10 @@ jobs:
       - name: Commit and push graph updates
         run: |
           if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "RifatNSU701"
-            git config user.email "122586788+RifatNSU701@users.noreply.github.com"
+            git config user.name "Profile Sync"
+            git config user.email "sync@rifatkhan.invalid"
             git add assets/generated/ profile-3d-contrib/
-            git commit -m "chore(graphs): refresh 3D contribution telemetry and snake"
+            git commit -m "chore(graphs): refresh 3D contribution telemetry and snake [skip ci]"
             git push
           else
             echo "No graph changes detected; skipping commit."
