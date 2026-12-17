@@ -38,7 +38,7 @@
     <circle class="status-dot" cx="105" cy="17" r="2.6" fill="#2DD4BF"/>
 
     <rect x="40" y="14" width="44" height="42" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
-    <g transform="translate(49.000, 22.000) scale(1.08333)"><polygon fill="none" points="12,2.5 20,7.2 20,16.8 12,21.5 4,16.8 4,7.2" stroke="#2DD4BF" stroke-linejoin="round" stroke-width="1.8"/><path d="M7.5 12h9M12 7.5v9" fill="none" stroke="#2DD4BF" stroke-linecap="round" stroke-width="1.6"/><circle cx="12" cy="12" fill="#2DD4BF" r="2.4"/><circle cx="7.5" cy="12" fill="#2DD4BF" r="1.5"/><circle cx="16.5" cy="12" fill="#2DD4BF" r="1.5"/></g>
+    <g transform="translate(49.000, 22.000) scale(1.08333)"><polygon points="12,2.5 20,7.2 20,16.8 12,21.5 4,16.8 4,7.2" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 12h9M12 7.5v9" fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="#2DD4BF"/><circle cx="7.5" cy="12" r="1.5" fill="#2DD4BF"/><circle cx="16.5" cy="12" r="1.5" fill="#2DD4BF"/></g>
 
     <text x="62" y="72.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.4" font-weight="700" letter-spacing="0.02em" fill="#E6EDF3">Packet Tracer</text>
     <rect x="34" y="80" width="56" height="2" rx="1" fill="#2DD4BF" fill-opacity="0.65"/>
