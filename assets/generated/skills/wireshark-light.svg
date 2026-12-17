@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 96" width="124" height="96" role="img" aria-label="Wireshark">
+  <defs>
+    <pattern id="sk-dots-wireshark-light" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="0.7" fill="#E2E8F0"/>
+    </pattern>
+  </defs>
+  <style>
+    .tile-wave {
+      animation: tileWave 3.2s ease-in-out 1.05s infinite;
+    }
+    .tile-scan {
+      stroke-dasharray: 54 322;
+      animation: borderScan 4.8s linear 1.05s infinite;
+    }
+    .status-dot {
+      animation: dotPulse 2.4s ease-in-out 1.05s infinite;
+    }
+    @keyframes tileWave {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    @keyframes borderScan {
+      from { stroke-dashoffset: 376; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
+    }
+  </style>
+  <g class="tile-wave">
+    <rect x="5" y="7" width="114" height="82" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="9" y="11" width="106" height="74" rx="7" fill="url(#sk-dots-wireshark-light)"/>
+    <rect class="tile-scan" x="5" y="7" width="114" height="82" rx="10" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-opacity="0.72"/>
+
+    <path d="M 11 16 L 11 12 L 15 12 M 113 16 L 113 12 L 109 12 M 11 80 L 11 84 L 15 84 M 113 80 L 113 84 L 109 84" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
+
+    <circle class="status-dot" cx="105" cy="17" r="2.6" fill="#1D4ED8"/>
+
+    <rect x="40" y="14" width="44" height="42" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <g transform="translate(49.000, 22.000) scale(1.08333)"><path d="m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z" fill="#1D4ED8"/></g>
+
+    <text x="62" y="72.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.6" font-weight="700" letter-spacing="0.02em" fill="#0F172A">Wireshark</text>
+    <rect x="34" y="80" width="56" height="2" rx="1" fill="#1D4ED8" fill-opacity="0.65"/>
+  </g>
+</svg>

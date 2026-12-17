@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 210" width="580" height="210" role="img" aria-label="FinBlend // Money Management Project Card">
+  <defs>
+    <pattern id="proj-dots-dark-2" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="0.8" fill="#21262D"/>
+    </pattern>
+    <linearGradient id="proj-scan-dark-2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#58A6FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#58A6FF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="proj-clip-dark-2">
+      <rect x="1" y="1" width="578" height="208" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="578" height="208" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.3"/>
+  <rect x="6" y="6" width="568" height="198" rx="9" fill="url(#proj-dots-dark-2)"/>
+  <rect x="1" y="18" width="3.5" height="174" rx="1.75" fill="#58A6FF"/>
+
+  <g clip-path="url(#proj-clip-dark-2)">
+    <rect x="-180" y="1" width="180" height="3" fill="url(#proj-scan-dark-2)">
+      <animate attributeName="x" from="-180" to="580" dur="4.6s" begin="0.45s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Header Badges -->
+  <rect x="18" y="16" width="132" height="22" rx="11" fill="#064E3B" stroke="#3FB950" stroke-width="1"/>
+  <circle cx="31" cy="27" r="3.2" fill="#3FB950"/>
+  <circle cx="31" cy="27" r="3.2" fill="none" stroke="#3FB950" stroke-width="1.4">
+    <animate attributeName="r" values="3.2;9" dur="2.2s" begin="0.45s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0" dur="2.2s" begin="0.45s" repeatCount="indefinite"/>
+  </circle>
+  <text x="43" y="30.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#3FB950">LIVE DEPLOYMENT</text>
+
+  <!-- Real Star Pill -->
+  <rect x="406" y="16" width="52" height="22" rx="6" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+  <polygon points="420,21 421.8,24.8 426,25.4 423,28.2 423.7,32.3 420,30.3 416.3,32.3 417,28.2 414,25.4 418.2,24.8" fill="#F59E0B"/>
+  <text x="431" y="30.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#E6EDF3">APP</text>
+
+  <!-- Fork & Update Stamp Pill -->
+  <rect x="466" y="16" width="96" height="22" rx="6" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+  <circle cx="478" cy="24" r="1.8" fill="#58A6FF"/>
+  <circle cx="478" cy="30" r="1.8" fill="#58A6FF"/>
+  <path d="M 478 25.8 L 478 28.2 M 478 27 L 482 27" stroke="#58A6FF" stroke-width="1.2" fill="none"/>
+  <text x="488" y="30.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#C9D1D9">VERCEL LIVE</text>
+
+  <!-- Title & Repo Slug -->
+  <text x="18" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.01em" fill="#E6EDF3">FinBlend // Money Management</text>
+  <text x="18" y="86" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.8" fill="#8B949E">RifatNSU701/Money_Management</text>
+
+  <!-- Wrapped Architectural Summary -->
+  <text x="18" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#C9D1D9">Cross-platform financial intelligence and business ledger suite</text>
+  <text x="18" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#C9D1D9">with SQLite persistence and live web telemetry.</text>
+
+  <rect x="18.0" y="149" width="70.2" height="22" rx="6" fill="#1C2128" stroke="#30363D" stroke-width="1"/><circle cx="28.0" cy="160" r="2.5" fill="#58A6FF"/><text x="36.0" y="163.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#C9D1D9">Flutter</text><rect x="96.2" y="149" width="54.0" height="22" rx="6" fill="#1C2128" stroke="#30363D" stroke-width="1"/><circle cx="106.2" cy="160" r="2.5" fill="#58A6FF"/><text x="114.2" y="163.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#C9D1D9">Dart</text><rect x="158.2" y="149" width="63.6" height="22" rx="6" fill="#1C2128" stroke="#30363D" stroke-width="1"/><circle cx="168.2" cy="160" r="2.5" fill="#58A6FF"/><text x="176.2" y="163.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#C9D1D9">SQLite</text>
+
+  <line x1="18" y1="181" x2="562" y2="181" stroke="#21262D" stroke-width="1"/>
+  <rect x="18" y="187" width="8" height="8" rx="2" fill="#1E3A8A" stroke="#58A6FF" stroke-width="1"/>
+  <text x="32" y="194.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#8B949E">PRIMARY // FLUTTER</text>
+  <text x="562" y="194.5" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" letter-spacing="0.05em" fill="#58A6FF">OPEN REPOSITORY -&gt;</text>
+</svg>

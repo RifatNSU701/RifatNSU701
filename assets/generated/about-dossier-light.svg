@@ -1,16 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" role="img" aria-label="About and Engineering Profile Dossier">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="About and Engineering Profile Dossier">
   <style>
-    .term-blink {
-      animation: termBlink 1.2s step-end infinite;
+    .node-dot-light {
+      animation: dossierPulse 2.6s ease-in-out infinite;
     }
-    .status-glow {
-      animation: statusPulse 2.8s ease-in-out infinite;
-    }
-    @keyframes termBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.15; }
-    }
-    @keyframes statusPulse {
+    @keyframes dossierPulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
@@ -20,57 +13,58 @@
       <circle cx="1.5" cy="1.5" r="0.9" fill="#E2E8F0"/>
     </pattern>
   </defs>
-  <rect x="1" y="1" width="1198" height="362" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="12" y="12" width="1176" height="340" rx="8" fill="url(#about-grid-light)"/>
+  <rect x="1" y="1" width="1198" height="258" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="12" y="12" width="1176" height="236" rx="8" fill="url(#about-grid-light)"/>
   <path d="M 15 20 L 25 20 M 20 15 L 20 25" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
   <path d="M 1175 20 L 1185 20 M 1180 15 L 1180 25" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M 15 344 L 25 344 M 20 339 L 20 349" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M 1175 344 L 1185 344 M 1180 339 L 1180 349" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
-  <text x="28" y="32" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.07em" fill="#64748B">§ 01 // ABOUT &amp; ENGINEERING PROFILE DOSSIER</text>
-  <rect x="974" y="16" width="198" height="22" rx="11" fill="#D1FAE5" stroke="#047857" stroke-width="1"/>
-  <circle class="status-glow" cx="989" cy="27" r="3.5" fill="#047857"/>
-  <text x="1000" y="30.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#047857">OPEN FOR COLLABORATION</text>
+  <path d="M 15 240 L 25 240 M 20 235 L 20 245" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1175 240 L 1185 240 M 1180 235 L 1180 245" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="28" y="31" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.07em" fill="#64748B">§ 01 // ABOUT &amp; ENGINEERING DOSSIER</text>
+  <rect x="954" y="15" width="218" height="22" rx="11" fill="#D1FAE5" stroke="#047857" stroke-width="1"/>
+  <circle class="node-dot-light" cx="969" cy="26" r="3.5" fill="#047857"/>
+  <text x="980" y="29.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#047857">NODE ONLINE // OPEN TO COLLAB</text>
 
-  <!-- Left Dossier Card -->
-  <rect x="28" y="48" width="616" height="292" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="48" y="74" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#0F766E">01 // IDENTITY, ACADEMICS &amp; LEADERSHIP</text>
-  <text x="48" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Md Rifat Khan Rabbi</text>
-  <text x="312" y="103" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">// Founder &amp; CEO, OrionTech</text>
+  <!-- Left Column: Identity & Mission Dossier -->
+  <rect x="28" y="46" width="636" height="196" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="28" y="60" width="3.5" height="168" rx="1.75" fill="#0F766E"/>
+  <text x="46" y="67" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.07em" fill="#0F766E">IDENTITY // @RIFATNSU701</text>
+  <text x="646" y="67" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">DHAKA, BANGLADESH</text>
 
-  <line x1="48" y1="118" x2="624" y2="118" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="46" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">Md Rifat Khan Rabbi</text>
+  <text x="284" y="93" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1D4ED8">// Founder &amp; CEO, OrionTech</text>
+  <line x1="46" y1="104" x2="646" y2="104" stroke="#CBD5E1" stroke-width="1"/>
 
-  <rect x="48" y="130" width="90" height="20" rx="4" fill="#CCFBF1"/>
-  <text x="93" y="143.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F766E">ACADEMIC</text>
-  <text x="148" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">B.Sc. CSE — North South University (NSU), Dhaka (2023–2026)</text>
+  <rect x="46" y="112" width="78" height="18" rx="4" fill="#CCFBF1"/>
+  <text x="85" y="124" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0F766E">ACADEMIC</text>
+  <text x="132" y="124.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">B.Sc. CSE — North South University (NSU), Dhaka (2023–2026)</text>
 
-  <rect x="48" y="158" width="90" height="20" rx="4" fill="#DBEAFE"/>
-  <text x="93" y="171.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#1D4ED8">EXPERIENCE</text>
-  <text x="148" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Founder &amp; CEO @ OrionTech · Ex-Eng. Intern @ GAO Tek / RFID</text>
+  <rect x="46" y="135" width="78" height="18" rx="4" fill="#DBEAFE"/>
+  <text x="85" y="147" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#1D4ED8">LEADERSHIP</text>
+  <text x="132" y="147.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#334155">Founder &amp; CEO @ OrionTech · Ex-Eng. Intern @ GAO Tek · Ex-Cadet Corporal (BNCC)</text>
 
-  <rect x="48" y="186" width="90" height="20" rx="4" fill="#D1FAE5"/>
-  <text x="93" y="199.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#047857">LEADERSHIP</text>
-  <text x="148" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Former Cadet Corporal — Bangladesh National Cadet Corps (BNCC)</text>
+  <text x="46" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155">Cybersecurity, networking, and full-stack software architect building closed-loop</text>
+  <text x="46" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155">AI-Driven SDN defenses, hardened systems, and scalable web &amp; mobile platforms.</text>
+  <rect x="46" y="205" width="136" height="24" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="58" cy="217" r="2.8" fill="#0F766E"/><text x="68" y="220.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#334155">Cybersecurity &amp; SOC</text><rect x="192" y="205" width="136" height="24" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="204" cy="217" r="2.8" fill="#1D4ED8"/><text x="214" y="220.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#334155">SDN &amp; Networking</text><rect x="338" y="205" width="142" height="24" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="350" cy="217" r="2.8" fill="#0F766E"/><text x="360" y="220.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#334155">Full-Stack Systems</text><rect x="490" y="205" width="132" height="24" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="502" cy="217" r="2.8" fill="#1D4ED8"/><text x="512" y="220.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#334155">Linux &amp; Hardening</text>
 
-  <text x="48" y="228" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.07em" fill="#64748B">ACTIVE ENGINEERING &amp; RESEARCH FOCUS</text>
-  <rect x="48" y="240" width="280" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="62" cy="256" r="3" fill="#0F766E"/><text x="74" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Cybersecurity, SIEM &amp; Threat Hunting</text><rect x="340" y="240" width="280" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="354" cy="256" r="3" fill="#1D4ED8"/><text x="366" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">AI-Driven SDN &amp; OpenFlow 1.3 Defense</text><rect x="48" y="282" width="280" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="62" cy="298" r="3" fill="#0F766E"/><text x="74" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Next.js, React, TS &amp; Flutter Systems</text><rect x="340" y="282" width="280" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="354" cy="298" r="3" fill="#1D4ED8"/><text x="366" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Python, Rust, C/C++ &amp; Linux Systems</text>
+  <!-- Right Column: Capability Radar & Animated Meters -->
+  <rect x="680" y="46" width="492" height="196" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="698" y="67" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" letter-spacing="0.07em" fill="#1D4ED8">CAPABILITY RADAR // ARCHITECTURAL PROFILE</text>
+  <circle class="node-dot-light" cx="1152" cy="63" r="3.5" fill="#0F766E"/>
+  <line x1="698" y1="77" x2="1154" y2="77" stroke="#CBD5E1" stroke-width="1"/>
 
-  <!-- Right Collaboration & Terminal Card -->
-  <rect x="664" y="48" width="508" height="292" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="664" y="48" width="508" height="36" rx="10" fill="#F1F5F9"/>
-  <rect x="664" y="72" width="508" height="12" fill="#F1F5F9"/>
-  <line x1="664" y1="84" x2="1172" y2="84" stroke="#CBD5E1" stroke-width="1"/>
-  <circle cx="686" cy="66" r="4.5" fill="#DC2626"/>
-  <circle cx="702" cy="66" r="4.5" fill="#D97706"/>
-  <circle cx="718" cy="66" r="4.5" fill="#047857"/>
-  <text x="738" y="70" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.06em" fill="#334155">COLLABORATION TERMINAL // DHAKA, BD</text>
-  <rect class="term-blink" x="1142" y="59" width="8" height="14" rx="1.5" fill="#0F766E"/>
+  <polygon points="762,103 808,149 762,195 716,149" fill="none" stroke="#E2E8F0" stroke-width="1"/><polygon points="762,118 793,149 762,180 731,149" fill="none" stroke="#E2E8F0" stroke-width="1"/><polygon points="762,133 778,149 762,165 746,149" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="762" y1="101" x2="762" y2="197" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="714" y1="149" x2="810" y2="149" stroke="#CBD5E1" stroke-width="1"/>
+  <polygon points="762,105 804,149 762,190 723,149" fill="#0F766E" fill-opacity="0.22" stroke="#0F766E" stroke-width="1.6"/>
+  <circle cx="762" cy="105" r="3" fill="#0F766E"/>
+  <circle cx="804" cy="149" r="3" fill="#1D4ED8"/>
+  <circle cx="762" cy="190" r="3" fill="#0F766E"/>
+  <circle cx="723" cy="149" r="3" fill="#047857"/>
+  <text x="762" y="96" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0F766E">SEC</text>
+  <text x="818" y="152" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#1D4ED8">SDN</text>
+  <text x="762" y="210" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0F766E">DEV</text>
+  <text x="708" y="152" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#047857">AI</text>
 
-  <text x="688" y="116" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">$ identity</text><text x="782" y="116" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#0F766E">Md Rifat Khan Rabbi · @RifatNSU701</text><text x="688" y="140" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">$ role</text><text x="782" y="140" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#0F172A">Founder &amp; CEO, OrionTech</text><text x="688" y="164" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">$ portfolio</text><text x="782" y="164" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#1D4ED8">www.rifatkhan.tech</text><text x="688" y="188" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">$ linkedin</text><text x="782" y="188" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#1D4ED8">linkedin.com/in/rifatcrs</text><text x="688" y="212" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">$ acm</text><text x="782" y="212" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#334155">profile.acm.org</text><text x="688" y="236" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">$ email</text><text x="782" y="236" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#0F172A">rifat@rifatkhan.tech · rifat@northsouth.edu</text><text x="688" y="260" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">$ skype</text><text x="782" y="260" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#334155">join.skype.com/invite/yKwGii0HjADf</text>
-
-  <line x1="684" y1="286" x2="1152" y2="286" stroke="#CBD5E1" stroke-width="1"/>
-  <line x1="728" y1="314" x2="1108" y2="314" stroke="#0F766E" stroke-width="1.2" stroke-opacity="0.4"/>
-  <circle r="2.8" fill="#0F766E">
-    <animateMotion path="M 728 314 L 1108 314" dur="4.2s" repeatCount="indefinite"/>
-  </circle>
-  <rect x="684" y="302" width="88" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="728.0" y="317.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#334155">Networking</text><rect x="782" y="302" width="88" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="826.0" y="317.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#334155">NetSec</text><rect x="880" y="302" width="88" height="24" rx="5" fill="#F1F5F9" stroke="#0F766E" stroke-width="1"/><text x="924.0" y="317.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#0F766E">SecOps</text><rect x="978" y="302" width="88" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="1022.0" y="317.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#334155">Threat Intel</text><rect x="1076" y="302" width="88" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="1120.0" y="317.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#334155">Automation</text>
+  <text x="844" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Cybersecurity &amp; SOC</text><text x="1148" y="91" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0F766E">95%</text><rect x="844" y="98" width="304" height="7" rx="3.5" fill="#F1F5F9"/><rect x="844" y="98" width="288.8" height="7" rx="3.5" fill="#0F766E"><animate attributeName="width" values="18;288.8;288.8" keyTimes="0;0.18;1" dur="8s" repeatCount="indefinite"/></rect><text x="844" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">SDN &amp; Networking</text><text x="1148" y="123" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1D4ED8">92%</text><rect x="844" y="130" width="304" height="7" rx="3.5" fill="#F1F5F9"/><rect x="844" y="130" width="279.7" height="7" rx="3.5" fill="#1D4ED8"><animate attributeName="width" values="18;279.7;279.7" keyTimes="0;0.18;1" dur="8s" repeatCount="indefinite"/></rect><text x="844" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Full-Stack Engineering</text><text x="1148" y="155" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0F766E">90%</text><rect x="844" y="162" width="304" height="7" rx="3.5" fill="#F1F5F9"/><rect x="844" y="162" width="273.6" height="7" rx="3.5" fill="#0F766E"><animate attributeName="width" values="18;273.6;273.6" keyTimes="0;0.18;1" dur="8s" repeatCount="indefinite"/></rect><text x="844" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">AI / ML Automation</text><text x="1148" y="187" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#047857">86%</text><rect x="844" y="194" width="304" height="7" rx="3.5" fill="#F1F5F9"/><rect x="844" y="194" width="261.4" height="7" rx="3.5" fill="#047857"><animate attributeName="width" values="18;261.4;261.4" keyTimes="0;0.18;1" dur="8s" repeatCount="indefinite"/></rect>
+  <text x="698" y="229" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#64748B">COMMS // rifat@rifatkhan.tech · linkedin.com/in/rifatcrs · profile.acm.org</text>
 </svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 36" width="156" height="36" role="img" aria-label="PORTFOLIO">
+  <rect x="1" y="1" width="154" height="34" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="1" y="7" width="3" height="22" rx="1.5" fill="#2DD4BF"/>
+  <rect x="11" y="6" width="26" height="24" rx="6" fill="#134E4A" stroke="#2DD4BF" stroke-width="0.9"/>
+  <circle cx="24" cy="18" r="7.2" fill="none" stroke="#2DD4BF" stroke-width="1.5"/><ellipse cx="24" cy="18" rx="3.4" ry="7.2" fill="none" stroke="#2DD4BF" stroke-width="1.2"/><line x1="17" y1="18" x2="31" y2="18" stroke="#2DD4BF" stroke-width="1.2"/>
+  <text x="45" y="22" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#E6EDF3">PORTFOLIO</text>
+  <circle cx="143" cy="18" r="2.5" fill="#2DD4BF">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>

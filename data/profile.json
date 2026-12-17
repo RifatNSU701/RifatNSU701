@@ -1,6 +1,7 @@
 {
   "username": "RifatNSU701",
   "display_name": "Rifat Khan",
+  "full_name": "Md Rifat Khan Rabbi",
   "role": "Founder & CEO, OrionTech",
   "tagline": "Cybersecurity · Networking · AI-Driven SDN",
   "education": "BSc CSE · North South University",
@@ -8,53 +9,545 @@
   "node_label": "NODE // RIFATNSU701 · DHAKA, BD",
   "links": {
     "portfolio": "https://www.rifatkhan.tech/",
-    "linkedin": "https://www.linkedin.com/in/rifat-k-9a0b48270",
-    "email": "mailto:contact@rifatkhan.tech",
-    "profile_views": "https://komarev.com/ghpvc/?username=RifatNSU701&style=flat-square&color=0f766e&label=PROFILE+VIEWS"
+    "linkedin": "https://www.linkedin.com/in/rifatcrs/",
+    "acm": "https://profile.acm.org",
+    "email": "mailto:rifat@rifatkhan.tech",
+    "outlook": "mailto:rifat@northsouth.edu",
+    "skype": "https://join.skype.com/invite/yKwGii0HjADf",
+    "github": "https://github.com/RifatNSU701",
+    "profile_views": "https://komarev.com/ghpvc/?username=RifatNSU701&label=PROFILE%20VIEWS&color=0f766e&style=for-the-badge&labelColor=0f172a"
+  },
+  "about": {
+    "headline": "Founder & CEO @ OrionTech · B.Sc. CSE @ North South University",
+    "summary": "Cybersecurity, networking, and full-stack software architect building closed-loop AI-Driven SDN defenses, hardened systems, and scalable web & mobile platforms.",
+    "academic": "B.Sc. CSE — North South University (NSU), Dhaka (2023–2026)",
+    "experience": "Founder & CEO @ OrionTech · Ex-Eng. Intern @ GAO Tek / GAO RFID Inc.",
+    "leadership": "Former Cadet Corporal — Bangladesh National Cadet Corps (BNCC)",
+    "focus": [
+      "Cybersecurity, SIEM & Threat Hunting",
+      "AI-Driven SDN & OpenFlow 1.3 Defense",
+      "Next.js, React, TS & Flutter Systems",
+      "Python, Rust, C/C++ & Linux Systems"
+    ],
+    "mission_pipeline": [
+      "Networking",
+      "Network Security",
+      "Security Operations",
+      "Threat Detection",
+      "Sec. Automation"
+    ]
   },
   "featured_systems": [
     {
-      "repo": "NEST",
-      "display_name": "NEST / AI-Driven SDN",
-      "architecture_scope": "Autonomous Software-Defined Networking control plane with ML-driven anomaly telemetry and OpenFlow rule synthesis",
+      "repo": "AI_Driven_SDN",
+      "aliases": ["AI_Driven_SDN", "ai-driven-sdn", "NEST"],
+      "display_name": "NEST // AI-Driven SDN",
+      "architecture_scope": "AI-powered Software-Defined Networking security suite with OpenFlow 1.3 telemetry, ML anomaly detection, and forensics.",
       "stack": "Python · OpenFlow · Scikit-learn · SDN",
-      "demo_url": ""
+      "demo_url": "https://ai-driven-sdn.vercel.app",
+      "use_github_homepage": false
     },
     {
-      "repo": "FinBlend",
-      "display_name": "FinBlend",
-      "architecture_scope": "Financial intelligence & transaction reconciliation engine with structured analytics and audit pipelines",
-      "stack": "TypeScript · Next.js · PostgreSQL · Supabase",
-      "demo_url": ""
+      "repo": "Money_Management",
+      "aliases": ["Money_Management", "Money-Management", "FinBlend", "finblend", "moneymanagement"],
+      "display_name": "FinBlend // Money Management",
+      "architecture_scope": "Cross-platform financial intelligence and business ledger suite with SQLite persistence and live web telemetry.",
+      "stack": "Flutter · Dart · SQLite",
+      "demo_url": "https://moneymanagement-pearl.vercel.app/",
+      "use_github_homepage": false
     },
     {
-      "repo": "MeherGadget",
+      "repo": "mehergadget",
+      "aliases": ["mehergadget", "MeherGadget", "meher-gadget"],
       "display_name": "MeherGadget",
-      "architecture_scope": "Full-stack commerce architecture with hardened auth boundaries, inventory indexing, and edge deployment",
+      "architecture_scope": "Full-stack commerce architecture with hardened auth boundaries, inventory indexing, and edge deployment.",
       "stack": "TypeScript · React · Next.js · Vercel",
-      "demo_url": ""
+      "demo_url": "https://mehergadget.vercel.app/",
+      "use_github_homepage": true
+    },
+    {
+      "repo": "Hardware_Product_Management_System",
+      "aliases": ["Hardware_Product_Management_System", "hardware-product-management-system"],
+      "display_name": "Hardware Product Mgmt",
+      "architecture_scope": "High-speed C inventory engine featuring indexed binary file persistence, rapid product lookup, and role-gated access.",
+      "stack": "C · File Indexing · CLI Systems",
+      "demo_url": "",
+      "use_github_homepage": false
+    },
+    {
+      "repo": "ECommerce_Management",
+      "aliases": ["ECommerce_Management", "ecommerce-management"],
+      "display_name": "ECommerce Management",
+      "architecture_scope": "Java enterprise e-commerce backend featuring seller dashboards, wallet ledger engine, and automated order routing.",
+      "stack": "Java · OOP · E-Commerce",
+      "demo_url": "",
+      "use_github_homepage": false
+    },
+    {
+      "repo": "crs-showcase",
+      "aliases": ["crs-showcase", "crs_showcase"],
+      "display_name": "CRS Showcase",
+      "architecture_scope": "Interactive engineering showcase and systems portfolio telemetry portal.",
+      "stack": "TypeScript · React · Next.js",
+      "demo_url": "https://www.rifatkhan.tech/",
+      "use_github_homepage": true
     }
   ],
-  "max_projects_in_table": 6,
+  "max_projects_in_grid": 4,
+  "max_projects_in_table": 4,
   "excluded_repos": [
     "RifatNSU701"
   ],
-  "tech_stack": [
+  "skill_categories": [
     {
-      "layer": "Core Languages",
-      "technologies": "Python · C · C++ · TypeScript · Dart · SQL"
+      "cat_id": "offensive-siem",
+      "code": "01",
+      "title": "OFFENSIVE SECURITY, SIEM & THREAT INTELLIGENCE",
+      "subtitle": "Reconnaissance · Exploitation · Log Correlation · Packet Forensics",
+      "accent": "crimson",
+      "tools": [
+        {
+          "name": "Kali Linux",
+          "slug": "kalilinux",
+          "url": "https://www.kali.org/",
+          "si_slugs": ["kalilinux"],
+          "devicons": [],
+          "light_color": "#268BEE",
+          "dark_color": "#58A6FF"
+        },
+        {
+          "name": "Burp Suite",
+          "slug": "burpsuite",
+          "url": "https://portswigger.net/burp",
+          "si_slugs": ["burpsuite"],
+          "devicons": [],
+          "light_color": "#EA580C",
+          "dark_color": "#FB923C"
+        },
+        {
+          "name": "Metasploit",
+          "slug": "metasploit",
+          "url": "https://www.metasploit.com/",
+          "si_slugs": ["metasploit"],
+          "devicons": [],
+          "light_color": "#DC2626",
+          "dark_color": "#F85149"
+        },
+        {
+          "name": "Nmap",
+          "slug": "nmap",
+          "url": "https://nmap.org/",
+          "si_slugs": ["nmap"],
+          "devicons": [],
+          "light_color": "#047857",
+          "dark_color": "#3FB950"
+        },
+        {
+          "name": "Splunk",
+          "slug": "splunk",
+          "url": "https://www.splunk.com/",
+          "si_slugs": ["splunk"],
+          "devicons": [],
+          "light_color": "#16A34A",
+          "dark_color": "#4ADE80"
+        },
+        {
+          "name": "Wazuh",
+          "slug": "wazuh",
+          "url": "https://wazuh.com/",
+          "si_slugs": ["wazuh"],
+          "devicons": [],
+          "light_color": "#0284C7",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "Elastic SIEM",
+          "slug": "elastic",
+          "url": "https://www.elastic.co/security/siem",
+          "si_slugs": ["elastic", "elasticsearch"],
+          "devicons": ["elasticsearch/elasticsearch-plain.svg"],
+          "light_color": "#005571",
+          "dark_color": "#2DD4BF"
+        },
+        {
+          "name": "Wireshark",
+          "slug": "wireshark",
+          "url": "https://www.wireshark.org/",
+          "si_slugs": ["wireshark"],
+          "devicons": [],
+          "light_color": "#1D4ED8",
+          "dark_color": "#58A6FF"
+        }
+      ]
     },
     {
-      "layer": "Web & Mobile Systems",
-      "technologies": "Next.js · React · Flutter"
+      "cat_id": "network-systems",
+      "code": "02",
+      "title": "NETWORK ARCHITECTURE, FIREWALLS & HARDENED SYSTEMS",
+      "subtitle": "Firewalls · Routing & Switching · Encrypted Shells · Linux Hardening",
+      "accent": "teal",
+      "tools": [
+        {
+          "name": "pfSense",
+          "slug": "pfsense",
+          "url": "https://www.pfsense.org/",
+          "si_slugs": ["pfsense"],
+          "devicons": [],
+          "light_color": "#0F766E",
+          "dark_color": "#2DD4BF"
+        },
+        {
+          "name": "Cisco",
+          "slug": "cisco",
+          "url": "https://www.cisco.com/",
+          "si_slugs": ["cisco"],
+          "devicons": [],
+          "light_color": "#0284C7",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "Packet Tracer",
+          "slug": "packet-tracer",
+          "url": "https://www.netacad.com/cisco-packet-tracer",
+          "si_slugs": [],
+          "devicons": [],
+          "light_color": "#0F766E",
+          "dark_color": "#2DD4BF"
+        },
+        {
+          "name": "OpenSSH",
+          "slug": "openssh",
+          "url": "https://www.openssh.com/",
+          "si_slugs": ["openssh"],
+          "devicons": ["ssh/ssh-original.svg"],
+          "light_color": "#334155",
+          "dark_color": "#C9D1D9"
+        },
+        {
+          "name": "Linux",
+          "slug": "linux",
+          "url": "https://www.kernel.org/",
+          "si_slugs": ["linux"],
+          "devicons": ["linux/linux-plain.svg"],
+          "light_color": "#B45309",
+          "dark_color": "#F59E0B"
+        },
+        {
+          "name": "Ubuntu",
+          "slug": "ubuntu",
+          "url": "https://ubuntu.com/",
+          "si_slugs": ["ubuntu"],
+          "devicons": ["ubuntu/ubuntu-plain.svg"],
+          "light_color": "#E95420",
+          "dark_color": "#FB923C"
+        },
+        {
+          "name": "Bash",
+          "slug": "bash",
+          "url": "https://www.gnu.org/software/bash/",
+          "si_slugs": ["gnubash"],
+          "devicons": ["bash/bash-plain.svg"],
+          "light_color": "#15803D",
+          "dark_color": "#4ADE80"
+        }
+      ]
     },
     {
-      "layer": "Data, Databases & AI",
-      "technologies": "Oracle SQL · PostgreSQL · Supabase · Scikit-learn"
+      "cat_id": "languages",
+      "code": "03",
+      "title": "CORE PROGRAMMING & SYSTEMS LANGUAGES",
+      "subtitle": "Memory-Safe Systems · Security Automation · Typed Application Logic",
+      "accent": "cobalt",
+      "tools": [
+        {
+          "name": "Python",
+          "slug": "python",
+          "url": "https://www.python.org/",
+          "si_slugs": ["python"],
+          "devicons": ["python/python-plain.svg"],
+          "light_color": "#2563EB",
+          "dark_color": "#60A5FA"
+        },
+        {
+          "name": "Rust",
+          "slug": "rust",
+          "url": "https://www.rust-lang.org/",
+          "si_slugs": ["rust"],
+          "devicons": ["rust/rust-original.svg"],
+          "light_color": "#9A3412",
+          "dark_color": "#DEA584"
+        },
+        {
+          "name": "C",
+          "slug": "c",
+          "url": "https://en.cppreference.com/w/c",
+          "si_slugs": ["c"],
+          "devicons": ["c/c-plain.svg"],
+          "light_color": "#00599C",
+          "dark_color": "#60A5FA"
+        },
+        {
+          "name": "C++",
+          "slug": "cplusplus",
+          "url": "https://isocpp.org/",
+          "si_slugs": ["cplusplus"],
+          "devicons": ["cplusplus/cplusplus-plain.svg"],
+          "light_color": "#00599C",
+          "dark_color": "#60A5FA"
+        },
+        {
+          "name": "TypeScript",
+          "slug": "typescript",
+          "url": "https://www.typescriptlang.org/",
+          "si_slugs": ["typescript"],
+          "devicons": ["typescript/typescript-plain.svg"],
+          "light_color": "#3178C6",
+          "dark_color": "#58A6FF"
+        },
+        {
+          "name": "Java",
+          "slug": "java",
+          "url": "https://www.java.com/",
+          "si_slugs": ["openjdk"],
+          "devicons": ["java/java-plain.svg"],
+          "light_color": "#B45309",
+          "dark_color": "#F59E0B"
+        },
+        {
+          "name": "Dart",
+          "slug": "dart",
+          "url": "https://dart.dev/",
+          "si_slugs": ["dart"],
+          "devicons": ["dart/dart-plain.svg"],
+          "light_color": "#0175C2",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "SQL",
+          "slug": "sql",
+          "url": "https://www.postgresql.org/",
+          "si_slugs": [],
+          "devicons": ["azuresqldatabase/azuresqldatabase-plain.svg"],
+          "light_color": "#0F766E",
+          "dark_color": "#2DD4BF"
+        }
+      ]
     },
     {
-      "layer": "Cloud, DevOps & Labs",
-      "technologies": "Linux · GitHub Actions · Vercel · Docker · VirtualBox"
+      "cat_id": "web-mobile",
+      "code": "04",
+      "title": "WEB, MOBILE & FULL-STACK ARCHITECTURE",
+      "subtitle": "Cross-Platform Mobile · SSR Edge Web · Reactive Interfaces",
+      "accent": "teal",
+      "tools": [
+        {
+          "name": "Flutter",
+          "slug": "flutter",
+          "url": "https://flutter.dev/",
+          "si_slugs": ["flutter"],
+          "devicons": ["flutter/flutter-plain.svg"],
+          "light_color": "#02569B",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "React",
+          "slug": "react",
+          "url": "https://react.dev/",
+          "si_slugs": ["react"],
+          "devicons": ["react/react-original.svg"],
+          "light_color": "#0284C7",
+          "dark_color": "#61DAFB"
+        },
+        {
+          "name": "Next.js",
+          "slug": "nextjs",
+          "url": "https://nextjs.org/",
+          "si_slugs": ["nextdotjs"],
+          "devicons": ["nextjs/nextjs-plain.svg"],
+          "light_color": "#0F172A",
+          "dark_color": "#F8FAFC"
+        },
+        {
+          "name": "Node.js",
+          "slug": "nodejs",
+          "url": "https://nodejs.org/",
+          "si_slugs": ["nodedotjs"],
+          "devicons": ["nodejs/nodejs-plain.svg"],
+          "light_color": "#15803D",
+          "dark_color": "#4ADE80"
+        },
+        {
+          "name": "Tailwind CSS",
+          "slug": "tailwindcss",
+          "url": "https://tailwindcss.com/",
+          "si_slugs": ["tailwindcss"],
+          "devicons": ["tailwindcss/tailwindcss-original.svg"],
+          "light_color": "#0284C7",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "HTML5",
+          "slug": "html5",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+          "si_slugs": ["html5"],
+          "devicons": ["html5/html5-plain.svg"],
+          "light_color": "#E34F26",
+          "dark_color": "#FB923C"
+        }
+      ]
+    },
+    {
+      "cat_id": "data-ai",
+      "code": "05",
+      "title": "DATA, DATABASES & AI / ML",
+      "subtitle": "Relational Persistence · Cloud Backends · Anomaly Modeling",
+      "accent": "verified",
+      "tools": [
+        {
+          "name": "Oracle",
+          "slug": "oracle",
+          "url": "https://www.oracle.com/database/",
+          "si_slugs": ["oracle"],
+          "devicons": ["oracle/oracle-original.svg"],
+          "light_color": "#DC2626",
+          "dark_color": "#F85149"
+        },
+        {
+          "name": "PostgreSQL",
+          "slug": "postgresql",
+          "url": "https://www.postgresql.org/",
+          "si_slugs": ["postgresql"],
+          "devicons": ["postgresql/postgresql-plain.svg"],
+          "light_color": "#2563EB",
+          "dark_color": "#60A5FA"
+        },
+        {
+          "name": "MySQL",
+          "slug": "mysql",
+          "url": "https://www.mysql.com/",
+          "si_slugs": ["mysql"],
+          "devicons": ["mysql/mysql-plain.svg"],
+          "light_color": "#0284C7",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "Supabase",
+          "slug": "supabase",
+          "url": "https://supabase.com/",
+          "si_slugs": ["supabase"],
+          "devicons": ["supabase/supabase-plain.svg"],
+          "light_color": "#047857",
+          "dark_color": "#3ECF8E"
+        },
+        {
+          "name": "Firebase",
+          "slug": "firebase",
+          "url": "https://firebase.google.com/",
+          "si_slugs": ["firebase"],
+          "devicons": ["firebase/firebase-plain.svg"],
+          "light_color": "#D97706",
+          "dark_color": "#FFCA28"
+        },
+        {
+          "name": "Pandas",
+          "slug": "pandas",
+          "url": "https://pandas.pydata.org/",
+          "si_slugs": ["pandas"],
+          "devicons": ["pandas/pandas-plain.svg"],
+          "light_color": "#1E3A8A",
+          "dark_color": "#818CF8"
+        },
+        {
+          "name": "NumPy",
+          "slug": "numpy",
+          "url": "https://numpy.org/",
+          "si_slugs": ["numpy"],
+          "devicons": ["numpy/numpy-plain.svg"],
+          "light_color": "#0284C7",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "Scikit-learn",
+          "slug": "scikitlearn",
+          "url": "https://scikit-learn.org/",
+          "si_slugs": ["scikitlearn"],
+          "devicons": ["scikitlearn/scikitlearn-plain.svg"],
+          "light_color": "#EA580C",
+          "dark_color": "#FB923C"
+        }
+      ]
+    },
+    {
+      "cat_id": "cloud-devops",
+      "code": "06",
+      "title": "CLOUD, DEVOPS & HARDENED LABS",
+      "subtitle": "Containers · Automated CI/CD · Virtualized Labs · Custom Firmware",
+      "accent": "cobalt",
+      "tools": [
+        {
+          "name": "Docker",
+          "slug": "docker",
+          "url": "https://www.docker.com/",
+          "si_slugs": ["docker"],
+          "devicons": ["docker/docker-plain.svg"],
+          "light_color": "#0284C7",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "GitHub Actions",
+          "slug": "githubactions",
+          "url": "https://github.com/features/actions",
+          "si_slugs": ["githubactions"],
+          "devicons": ["githubactions/githubactions-plain.svg"],
+          "light_color": "#1D4ED8",
+          "dark_color": "#58A6FF"
+        },
+        {
+          "name": "Vercel",
+          "slug": "vercel",
+          "url": "https://vercel.com/",
+          "si_slugs": ["vercel"],
+          "devicons": ["vercel/vercel-original.svg"],
+          "light_color": "#0F172A",
+          "dark_color": "#F8FAFC"
+        },
+        {
+          "name": "Git",
+          "slug": "git",
+          "url": "https://git-scm.com/",
+          "si_slugs": ["git"],
+          "devicons": ["git/git-plain.svg"],
+          "light_color": "#DC2626",
+          "dark_color": "#F05032"
+        },
+        {
+          "name": "VS Code",
+          "slug": "vscode",
+          "url": "https://code.visualstudio.com/",
+          "si_slugs": [],
+          "devicons": ["vscode/vscode-plain.svg"],
+          "light_color": "#0284C7",
+          "dark_color": "#38BDF8"
+        },
+        {
+          "name": "VirtualBox",
+          "slug": "virtualbox",
+          "url": "https://www.virtualbox.org/",
+          "si_slugs": ["virtualbox"],
+          "devicons": [],
+          "light_color": "#1D4ED8",
+          "dark_color": "#58A6FF"
+        },
+        {
+          "name": "Android AOSP",
+          "slug": "android",
+          "url": "https://source.android.com/",
+          "si_slugs": ["android"],
+          "devicons": ["android/android-plain.svg"],
+          "light_color": "#15803D",
+          "dark_color": "#3DDC84"
+        }
+      ]
     }
   ],
   "security_arsenal": [
@@ -88,19 +581,152 @@
     }
   ],
   "fallback_telemetry": {
-    "public_repos": 12,
-    "total_stars": 0,
-    "contributions_1y": 180,
+    "public_repos": 10,
+    "total_stars": 25,
+    "total_forks": 1,
+    "contributions_1y": 248,
     "contributions_label": "CONTRIBUTIONS (1Y)",
-    "followers": 5,
-    "weekly_commits": [4, 7, 5, 9, 12, 8, 14, 10, 16, 11, 15, 19, 13, 18, 22, 17, 20, 24],
+    "current_streak": 4,
+    "longest_streak": 14,
+    "busiest_day": { "date": "2026-12-11", "count": 19 },
+    "followers": 22,
+    "weekly_commits": [5, 8, 6, 11, 9, 14, 12, 17, 10, 15, 19, 13, 21, 16, 24, 18, 22, 26],
+    "monthly_contributions": [
+      { "key": "2026-01", "label": "Jan", "count": 12 },
+      { "key": "2026-02", "label": "Feb", "count": 16 },
+      { "key": "2026-03", "label": "Mar", "count": 14 },
+      { "key": "2026-04", "label": "Apr", "count": 22 },
+      { "key": "2026-05", "label": "May", "count": 18 },
+      { "key": "2026-06", "label": "Jun", "count": 15 },
+      { "key": "2026-07", "label": "Jul", "count": 19 },
+      { "key": "2026-08", "label": "Aug", "count": 21 },
+      { "key": "2026-09", "label": "Sep", "count": 24 },
+      { "key": "2026-10", "label": "Oct", "count": 20 },
+      { "key": "2026-11", "label": "Nov", "count": 29 },
+      { "key": "2026-12", "label": "Dec", "count": 38 }
+    ],
+    "weekday_distribution": [
+      { "day": "Sun", "count": 24 },
+      { "day": "Mon", "count": 38 },
+      { "day": "Tue", "count": 42 },
+      { "day": "Wed", "count": 36 },
+      { "day": "Thu", "count": 44 },
+      { "day": "Fri", "count": 35 },
+      { "day": "Sat", "count": 29 }
+    ],
+    "activity_breakdown": {
+      "commits": 232,
+      "prs": 8,
+      "issues": 2,
+      "reviews": 6
+    },
+    "total_languages": 17,
     "languages": [
-      { "name": "Python", "bytes": 48000, "color": "#3572A5" },
-      { "name": "TypeScript", "bytes": 32000, "color": "#3178C6" },
-      { "name": "C++", "bytes": 18000, "color": "#F34B7D" },
-      { "name": "Dart", "bytes": 14000, "color": "#00B4AB" },
-      { "name": "Shell", "bytes": 8000, "color": "#89E051" },
-      { "name": "C", "bytes": 6000, "color": "#555555" }
+      { "name": "TypeScript", "bytes": 1360735, "repo_count": 4, "color": "#3178C6" },
+      { "name": "Java", "bytes": 508610, "repo_count": 2, "color": "#B07219" },
+      { "name": "Python", "bytes": 174652, "repo_count": 2, "color": "#3572A5" },
+      { "name": "C", "bytes": 127100, "repo_count": 3, "color": "#555555" },
+      { "name": "Rust", "bytes": 73389, "repo_count": 1, "color": "#DEA584" },
+      { "name": "HTML", "bytes": 56127, "repo_count": 3, "color": "#E34C26" },
+      { "name": "Dart", "bytes": 40973, "repo_count": 1, "color": "#00B4AB" }
+    ],
+    "repos": [
+      {
+        "name": "AI_Driven_SDN",
+        "description": "AI-Powered Software-Defined Networking (SDN) Threat Protection System — Closed-loop OpenFlow telemetry, ML anomaly detection, and dynamic policy enforcement.",
+        "url": "https://github.com/RifatNSU701/AI_Driven_SDN",
+        "homepage": "https://ai-driven-sdn.vercel.app",
+        "stars": 1,
+        "forks": 0,
+        "pushed_at": "2026-12-05T15:52:56Z",
+        "archived": false,
+        "primary_language": "Python",
+        "topics": ["sdn", "openflow", "machine-learning"]
+      },
+      {
+        "name": "mehergadget",
+        "description": "Full-stack commerce architecture with hardened auth boundaries, inventory indexing, and edge deployment.",
+        "url": "https://github.com/RifatNSU701/mehergadget",
+        "homepage": "https://mehergadget.vercel.app",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-12T06:22:56Z",
+        "archived": false,
+        "primary_language": "TypeScript",
+        "topics": ["nextjs", "react", "vercel"]
+      },
+      {
+        "name": "Hardware_Product_Management_System",
+        "description": "C-based inventory management engine with authentication and persistent indexed file handling.",
+        "url": "https://github.com/RifatNSU701/Hardware_Product_Management_System",
+        "homepage": "",
+        "stars": 16,
+        "forks": 1,
+        "pushed_at": "2026-04-22T03:54:47Z",
+        "archived": false,
+        "primary_language": "C",
+        "topics": ["c", "inventory", "cli"]
+      },
+      {
+        "name": "ECommerce_Management",
+        "description": "HIVE Java e-commerce platform featuring seller dashboard, wallet management, and order processing.",
+        "url": "https://github.com/RifatNSU701/ECommerce_Management",
+        "homepage": "",
+        "stars": 4,
+        "forks": 0,
+        "pushed_at": "2026-09-11T05:46:23Z",
+        "archived": false,
+        "primary_language": "Java",
+        "topics": ["java", "ecommerce"]
+      },
+      {
+        "name": "BookSelf-organiser",
+        "description": "Multithreaded bookshelf management system in C with SQLite persistence and POSIX synchronization.",
+        "url": "https://github.com/RifatNSU701/BookSelf-organiser",
+        "homepage": "",
+        "stars": 2,
+        "forks": 0,
+        "pushed_at": "2026-09-05T07:06:57Z",
+        "archived": false,
+        "primary_language": "C",
+        "topics": ["c", "sqlite", "pthreads"]
+      },
+      {
+        "name": "Algorithm_C",
+        "description": "Interactive algorithm studio web platform.",
+        "url": "https://github.com/RifatNSU701/Algorithm_C",
+        "homepage": "https://algostudio-xi.vercel.app",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-17T18:13:51Z",
+        "archived": false,
+        "primary_language": "TypeScript",
+        "topics": ["nextjs", "algorithms"]
+      },
+      {
+        "name": "Olympus",
+        "description": "Production-oriented multi-vendor marketplace platform.",
+        "url": "https://github.com/RifatNSU701/Olympus",
+        "homepage": "",
+        "stars": 1,
+        "forks": 0,
+        "pushed_at": "2026-09-17T16:02:22Z",
+        "archived": false,
+        "primary_language": "Rust",
+        "topics": ["rust", "marketplace"]
+      },
+      {
+        "name": "nersF",
+        "description": "National Energy, Resource & Security Framework portal.",
+        "url": "https://github.com/RifatNSU701/nersF",
+        "homepage": "",
+        "stars": 1,
+        "forks": 0,
+        "pushed_at": "2026-09-02T11:40:55Z",
+        "archived": false,
+        "primary_language": "TypeScript",
+        "topics": ["typescript", "security"]
+      }
     ]
   }
 }

@@ -1,34 +1,70 @@
 {
-  "note": "Edit entries below in VS Code. Place optional local certificate previews inside assets/certs/ and reference as assets/certs/<filename>.",
+  "note": "Real credentials recovered from git history. Place optional local certificate previews inside assets/certs/ and reference as assets/certs/<filename>.",
   "certifications": [
     {
       "id": "CERT-01",
-      "title": "Google Cybersecurity Professional Certificate",
-      "issuer": "Google / Coursera",
-      "credential_id": "EDIT-CREDENTIAL-ID-01",
-      "domain": "SIEM · Linux Hardening · Incident Response · Python SecOps",
-      "issued": "2025",
-      "verify_url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+      "title": "IBM Cybersecurity Analyst Professional Certificate",
+      "issuer": "IBM · Coursera",
+      "credential_id": "TUPYLX2K5CPW",
+      "domain": "Security Operations · Threat Detection · Network Defense · System Hardening · Incident Response",
+      "issued": "2022",
+      "status": "COMPLETED",
+      "verify_url": "https://www.coursera.org/account/accomplishments/professional-cert/TUPYLX2K5CPW",
       "image": ""
     },
     {
       "id": "CERT-02",
-      "title": "Cisco Certified Network Associate (CCNA) Track",
+      "title": "Cisco Networking Basics",
       "issuer": "Cisco Networking Academy",
-      "credential_id": "EDIT-CREDENTIAL-ID-02",
-      "domain": "Routing & Switching · VLAN Segmentation · ACLs · SDN Fundamentals",
-      "issued": "2025",
-      "verify_url": "https://www.netacad.com/",
+      "credential_id": "ff0552a9-46c1-a988-58b9f7206877",
+      "domain": "OSI & TCP/IP Models · IP Addressing · Subnetting · Switching · Network Architecture",
+      "issued": "2026",
+      "status": "COMPLETED",
+      "verify_url": "https://www.netacad.com/certificates?issuanceId=ff0552a9-46c1-a988-58b9f7206877",
       "image": ""
     },
     {
       "id": "CERT-03",
-      "title": "Practical Ethical Hacking & Network Penetration Testing",
-      "issuer": "TCM Security / Offensive Track",
-      "credential_id": "EDIT-CREDENTIAL-ID-03",
-      "domain": "Reconnaissance · Web App Exploitation · Active Directory · Nmap",
-      "issued": "2024",
-      "verify_url": "https://certifications.tcm-sec.com/",
+      "title": "Cisco Ethical Hacker",
+      "issuer": "Cisco Networking Academy",
+      "credential_id": "952d1b88-b308-4016-8389-3200888b783d",
+      "domain": "Penetration Testing · Vulnerability Assessment · Reconnaissance · Defensive Countermeasures",
+      "issued": "2026",
+      "status": "COMPLETED",
+      "verify_url": "https://www.netacad.com/certificates?issuanceId=952d1b88-b308-4016-8389-3200888b783d",
+      "image": ""
+    },
+    {
+      "id": "CERT-04",
+      "title": "Introduction to IoT & Connected Systems",
+      "issuer": "Cisco Networking Academy",
+      "credential_id": "Verified · Cisco NetAcad",
+      "domain": "IoT Architecture · MQTT · BLE · Sensor Networks · Connected Systems Security",
+      "issued": "Completed",
+      "status": "COMPLETED",
+      "verify_url": "https://www.netacad.com/",
+      "image": ""
+    },
+    {
+      "id": "CERT-05",
+      "title": "CCNA — Cisco Certified Network Associate",
+      "issuer": "Cisco Networking Academy",
+      "credential_id": "CCNA Pathway (In Progress)",
+      "domain": "Enterprise Networking · Routing & Switching · IP Services · Security Fundamentals · Automation",
+      "issued": "In Progress (2027)",
+      "status": "IN PROGRESS",
+      "verify_url": "https://www.netacad.com/",
+      "image": ""
+    },
+    {
+      "id": "CERT-06",
+      "title": "Python for Everybody & Data Structures",
+      "issuer": "University of Michigan · Coursera",
+      "credential_id": "Verified · Coursera Track",
+      "domain": "Core Python · Web Data Extraction · SQL Integration · Backend Data Structures",
+      "issued": "Completed",
+      "status": "COMPLETED",
+      "verify_url": "https://www.rifatkhan.tech/#education",
       "image": ""
     }
   ]

@@ -5,7 +5,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
-SVG_DIRS = [ROOT / "assets" / "generated", ROOT / "profile-3d-contrib"]
+SVG_DIRS = [
+    ROOT / "assets" / "generated",
+    ROOT / "assets" / "generated" / "skills",
+    ROOT / "assets" / "generated" / "projects",
+    ROOT / "assets" / "generated" / "certs",
+    ROOT / "profile-3d-contrib",
+]
 WORKFLOW_FILES = [
     ROOT / ".github" / "workflows" / "sync-telemetry.yml",
     ROOT / ".github" / "workflows" / "sync-graphs.yml",
@@ -68,13 +74,16 @@ def _validate_readme():
         return ["README.md is missing"]
     text = README_PATH.read_text(encoding="utf-8")
 
-    for marker in ("PROJECTS", "CERTS"):
+    for marker in ("SKILLS", "PROJECTS", "CERTS"):
         start_tag = f"<!-- SYNC:{marker}:START -->"
         end_tag = f"<!-- SYNC:{marker}:END -->"
         s_count = text.count(start_tag)
         e_count = text.count(end_tag)
         if s_count != 1 or e_count != 1 or text.index(start_tag) >= text.index(end_tag):
             errors.append(f"README.md: Unbalanced or missing SYNC markers for {marker}")
+
+    if re.search(r"(?m)^\|.+\|\s*$", text):
+        errors.append("README.md: Plain Markdown pipe table found; use visual cards instead")
 
     pictures = re.findall(r"<picture>(.*?)</picture>", text, flags=re.DOTALL | re.IGNORECASE)
     if not pictures:
@@ -97,14 +106,90 @@ def _validate_readme():
         if not (ROOT / rel).is_file():
             errors.append(f"README.md: Referenced local asset missing: {rel}")
 
+    if not re.search(r'<a\s+href="https://www\.rifatkhan\.tech/"[^>]*>\s*<picture>.*?cta-portfolio-(?:light|dark)\.svg', text, flags=re.DOTALL | re.IGNORECASE):
+        errors.append("README.md: Missing clickable cta-portfolio banner linking to https://www.rifatkhan.tech/")
+
+    skill_links = re.findall(
+        r'<a\s+href="([^"]*)"[^>]*>\s*<picture>.*?assets/generated/skills/[^"]+\.svg.*?</picture>\s*</a>',
+        text,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    if not skill_links:
+        errors.append("README.md: No clickable skill logo cards found")
+    for href in skill_links:
+        if not href.startswith("https://"):
+            errors.append(f"README.md: Invalid skill card href '{href}'")
+
+    project_links = re.findall(
+        r'<a\s+href="([^"]*)"[^>]*>\s*<picture>.*?assets/generated/projects/card-\d+-(?:light|dark)\.svg.*?</picture>\s*</a>',
+        text,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    if len(project_links) != 4:
+        errors.append(f"README.md: Expected 4 clickable 2x2 project cards, found {len(project_links)}")
+    for href in project_links:
+        if not href.startswith("https://"):
+            errors.append(f"README.md: Invalid project card href '{href}'")
+
+    cert_cards = re.findall(r'assets/generated/certs/cert-\d+-(?:light|dark)\.svg', text)
+    if not cert_cards:
+        errors.append("README.md: No graphical certification cards found")
+    if "Flip Certificate Card" not in text:
+        errors.append("README.md: Missing interactive Flip Certificate Card details panel")
+
+    for req_asset in (
+        "assets/generated/analytics-contributions-dark.svg",
+        "assets/generated/analytics-contributions-light.svg",
+        "assets/generated/analytics-languages-dark.svg",
+        "assets/generated/analytics-languages-light.svg",
+        "assets/generated/snake-dark.svg",
+        "assets/generated/snake-light.svg",
+        "profile-3d-contrib/profile-night-view.svg",
+        "profile-3d-contrib/profile-green-animate.svg",
+    ):
+        if req_asset not in text:
+            errors.append(f"README.md: Missing required visual asset reference: {req_asset}")
+
+    for protected in (
+        ROOT / "assets" / "generated" / "snake-light.svg",
+        ROOT / "assets" / "generated" / "snake-dark.svg",
+        ROOT / "profile-3d-contrib" / "profile-night-view.svg",
+        ROOT / "profile-3d-contrib" / "profile-green-animate.svg",
+        ROOT / "profile-3d-contrib" / "profile-night-rainbow.svg",
+        ROOT / "profile-3d-contrib" / "profile-night-green.svg",
+        ROOT / "profile-3d-contrib" / "profile-gitblock.svg",
+    ):
+        if protected.is_file() and "AWAITING SYNC-GRAPHS WORKFLOW" in protected.read_text(encoding="utf-8"):
+            errors.append(f"{protected.relative_to(ROOT)}: Placeholder detected instead of real graph asset")
+
     return errors
 
 
 def _validate_workflows():
     errors = []
     required_snippets = {
-        WORKFLOW_FILES[0]: ["schedule:", "workflow_dispatch:", "concurrency:", "contents: write", "scripts/sync_profile.py", "scripts/validate_build.py"],
-        WORKFLOW_FILES[1]: ["schedule:", "workflow_dispatch:", "concurrency:", "contents: write", "Platane/snk/svg-only@v3", "yoshi389111/github-profile-3d-contrib@latest", "scripts/validate_build.py"],
+        WORKFLOW_FILES[0]: [
+            "schedule:",
+            "workflow_dispatch:",
+            "concurrency:",
+            "contents: write",
+            'git config user.name "Profile Sync"',
+            'git config user.email "sync@rifatkhan.invalid"',
+            "scripts/sync_profile.py",
+            "scripts/validate_build.py",
+        ],
+        WORKFLOW_FILES[1]: [
+            "schedule:",
+            "workflow_dispatch:",
+            "concurrency:",
+            "contents: write",
+            'git config user.name "Profile Sync"',
+            'git config user.email "sync@rifatkhan.invalid"',
+            "GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+            "Platane/snk/svg-only@v3",
+            "yoshi389111/github-profile-3d-contrib@latest",
+            "scripts/validate_build.py",
+        ],
     }
     for wf_path, snippets in required_snippets.items():
         if not wf_path.is_file():

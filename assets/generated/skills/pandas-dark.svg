@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 96" width="124" height="96" role="img" aria-label="Pandas">
+  <defs>
+    <pattern id="sk-dots-pandas-dark" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="0.7" fill="#21262D"/>
+    </pattern>
+  </defs>
+  <style>
+    .tile-wave {
+      animation: tileWave 3.2s ease-in-out 0.75s infinite;
+    }
+    .tile-scan {
+      stroke-dasharray: 54 322;
+      animation: borderScan 4.8s linear 0.75s infinite;
+    }
+    .status-dot {
+      animation: dotPulse 2.4s ease-in-out 0.75s infinite;
+    }
+    @keyframes tileWave {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    @keyframes borderScan {
+      from { stroke-dashoffset: 376; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
+    }
+  </style>
+  <g class="tile-wave">
+    <rect x="5" y="7" width="114" height="82" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="9" y="11" width="106" height="74" rx="7" fill="url(#sk-dots-pandas-dark)"/>
+    <rect class="tile-scan" x="5" y="7" width="114" height="82" rx="10" fill="none" stroke="#818CF8" stroke-width="1.5" stroke-opacity="0.72"/>
+
+    <path d="M 11 16 L 11 12 L 15 12 M 113 16 L 113 12 L 109 12 M 11 80 L 11 84 L 15 84 M 113 80 L 113 84 L 109 84" fill="none" stroke="#484F58" stroke-width="1" stroke-linecap="round"/>
+
+    <circle class="status-dot" cx="105" cy="17" r="2.6" fill="#818CF8"/>
+
+    <rect x="40" y="14" width="44" height="42" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(49.000, 22.000) scale(1.08333)"><path d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z" fill="#818CF8"/></g>
+
+    <text x="62" y="72.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.6" font-weight="700" letter-spacing="0.02em" fill="#E6EDF3">Pandas</text>
+    <rect x="34" y="80" width="56" height="2" rx="1" fill="#818CF8" fill-opacity="0.65"/>
+  </g>
+</svg>

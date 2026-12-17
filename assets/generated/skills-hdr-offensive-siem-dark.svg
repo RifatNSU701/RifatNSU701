@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 62" width="1200" height="62" role="img" aria-label="OFFENSIVE SECURITY, SIEM &amp; THREAT INTELLIGENCE">
+  <defs>
+    <pattern id="skhdr-offensive-siem-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#21262D"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="60" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="12" y="12" width="1176" height="38" rx="6" fill="url(#skhdr-offensive-siem-dark)"/>
+  <path d="M 15 20 L 25 20 M 20 15 L 20 25" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1175 20 L 1185 20 M 1180 15 L 1180 25" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 15 42 L 25 42 M 20 37 L 20 47" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1175 42 L 1185 42 M 1180 37 L 1180 47" stroke="#30363D" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="26" y="15" width="40" height="32" rx="6" fill="#450A0A" stroke="#F85149" stroke-width="1.1"/>
+  <text x="46" y="35" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#F85149">01</text>
+  <text x="80" y="29" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.06em" fill="#E6EDF3">OFFENSIVE SECURITY, SIEM &amp; THREAT INTELLIGENCE</text>
+  <text x="80" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#8B949E">Reconnaissance · Exploitation · Log Correlation · Packet Forensics</text>
+  <rect x="1032" y="19" width="140" height="24" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <circle cx="1048" cy="31" r="3.2" fill="#F85149">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1060" y="34.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#F85149">08 MODULES</text>
+</svg>
